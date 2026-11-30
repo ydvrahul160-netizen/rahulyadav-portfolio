@@ -1,8 +1,10 @@
 import { useTheme } from "../context/ThemeContext";
+import { Link, useLocation } from "react-router-dom";
 
 const Footer = () => {
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const { pathname } = useLocation();
 
   const linkColumns = [
     {
@@ -19,7 +21,7 @@ const Footer = () => {
       links: [
         { name: "Experience", href: "#experience" },
         { name: "Education", href: "#about" },
-        { name: "Services", href: "#services" },
+        { name: "Services", href: "/services" },
         { name: "Contact", href: "#contact" },
       ],
     },
@@ -67,15 +69,14 @@ const Footer = () => {
       className={`relative overflow-hidden transition-colors duration-300 bg-gray-100 dark:bg-[#080808]`}
     >
       {/* border-gray-300/70 dark:border-white/[0.08] */}
-      
 
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-16 lg:px-5">
         {/* Main footer */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           {/* Brand section */}
           <div className="sm:col-span-2 lg:col-span-4">
-            <a
-              href="#home"
+            <Link
+              to={pathname === "/" ? "#home" : "/#home"}
               className={`inline-flex items-center gap-2 text-2xl font-bold tracking-tight ${
                 isDark ? "text-white" : "text-gray-950"
               }`}
@@ -83,15 +84,15 @@ const Footer = () => {
               <span>
                 Rahul<span className="">Yadav</span>
               </span>
-            </a>
+            </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-7 opacity-75">
               Building meaningful digital experiences through clean code,
               creative ideas, and thoughtful design.
             </p>
 
-            <a
-              href="#contact"
+            <Link
+              to={pathname === "/" ? "#contact" : "/#contact"}
               className={`mt-6 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
                 isDark
                   ? "border-gray-600 text-emerald-300 hover:bg-emerald-400/10"
@@ -100,7 +101,7 @@ const Footer = () => {
             >
               Let's work together
               <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
 
           {/* Navigation links */}
@@ -115,16 +116,23 @@ const Footer = () => {
               </h3>
 
               <ul className="space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="inline-block text-sm opacity-75 transition-all duration-200 hover:translate-x-1 hover:opacity-100 hover:text-emerald-500"
-                    >
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
+                {column.links.map((link) => {
+                  const destination =
+                    link.href.startsWith("#") && pathname !== "/"
+                      ? `/${link.href}`
+                      : link.href;
+
+                  return (
+                    <li key={link.name}>
+                      <Link
+                        to={destination}
+                        className="inline-block text-sm opacity-75 transition-all duration-200 hover:translate-x-1 hover:opacity-100 hover:text-emerald-500"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

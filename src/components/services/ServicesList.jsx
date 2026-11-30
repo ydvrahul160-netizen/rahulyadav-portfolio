@@ -50,26 +50,40 @@ const ServicesList = () => {
   return (
     <section
       id="services-list"
-      className="px-5 py-16 sm:px-10 sm:py-24"
+      className="relative scroll-mt-28 overflow-hidden px-5 py-20 sm:px-10 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl">
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -left-40 top-1/4 h-80 w-80 rounded-full bg-emerald-500/[0.06] blur-[100px]" />
 
-        <div className="mb-12 max-w-2xl">
-          <span className="text-sm font-medium uppercase tracking-[0.2em] text-blue-500">
-            What I Offer
-          </span>
+      <div className="relative mx-auto max-w-6xl">
 
-          <h2 className="mt-4 text-3xl font-bold sm:text-5xl">
-            Services built around your needs.
+        {/* Section Heading */}
+        <div className="mb-14 max-w-2xl sm:mb-16">
+
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-emerald-500" />
+
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-emerald-500 sm:text-sm">
+              What I Offer
+            </span>
+          </div>
+
+          <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+            Solutions designed
+            <span className="block bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent">
+              to make a difference.
+            </span>
           </h2>
 
-          <p className="mt-5 text-sm leading-7 opacity-65 sm:text-base">
-            From frontend interfaces to complete web applications,
-            I focus on building practical digital solutions.
+          <p className="mt-6 max-w-xl text-sm leading-8 opacity-65 sm:text-base">
+            From engaging frontend experiences to complete full-stack
+            applications, I build practical digital solutions focused
+            on usability, performance and reliability.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Services Grid */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <ServiceCard
               key={service.title}
@@ -77,6 +91,23 @@ const ServicesList = () => {
               index={index}
             />
           ))}
+        </div>
+
+        {/* Bottom Note */}
+        <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border)] pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm opacity-60">
+            Have a project in mind?
+          </p>
+
+          <a
+            href="#contact"
+            className="group inline-flex w-fit items-center gap-2 text-sm font-semibold text-emerald-500 transition-colors hover:text-emerald-400"
+          >
+            Let's discuss your project
+            <span className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
+          </a>
         </div>
 
       </div>

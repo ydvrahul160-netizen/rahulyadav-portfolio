@@ -1,12 +1,9 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import {
-  AnimatePresence,
-  LazyMotion,
-  domAnimation,
-} from "motion/react";
+import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
 
 import Navbar from "./components/Navbar";
+import ServicesNavbar from "./components/services/ServicesNavbar";
 import PortfolioIntro from "./components/PortfolioIntro";
 import ClickSparkles from "./components/ClickSparkles";
 
@@ -19,6 +16,40 @@ const App = () => {
   const location = useLocation();
   const [showIntro, setShowIntro] = useState(true);
 
+  // Handle navigation to page sections through URL hashes
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    let attempts = 0;
+    let animationFrame;
+
+    const scrollToSection = () => {
+      const sectionId = decodeURIComponent(location.hash.slice(1));
+      const section = document.getElementById(sectionId);
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+        return;
+      }
+
+      // Wait for lazy-loaded page content to render
+      if (attempts < 30) {
+        attempts++;
+        animationFrame = requestAnimationFrame(scrollToSection);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(scrollToSection);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [location.pathname, location.hash]);
+
   return (
     <LazyMotion features={domAnimation}>
       <>
@@ -30,7 +61,11 @@ const App = () => {
           )}
         </AnimatePresence>
 
-        {location.pathname !== "/resume" && <Navbar />}
+        {location.pathname === "/services" ? (
+          <ServicesNavbar />
+        ) : (
+          location.pathname !== "/resume" && <Navbar />
+        )}
 
         <Suspense fallback={null}>
           <Routes>

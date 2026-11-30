@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa6";
 import { FaGear } from "react-icons/fa6";
 import { useTheme } from "../context/ThemeContext";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -100,6 +101,15 @@ const Navbar = () => {
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
 
+          {/* services btn */}
+          <Link
+            to="/services"
+            className="theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+          >
+            Services
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
+          </Link>
+
           <a
             href="#contact"
             className=" theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
@@ -183,7 +193,7 @@ const Navbar = () => {
                     className="mt-3 theme-text theme-bg3 w-full text-left px-3 py-2 hover:bg-white/10 rounded-lg"
                   >
                     Accent Color
-                  </button> 
+                  </button>
                 </m.div>
               )}
             </AnimatePresence>
@@ -390,6 +400,31 @@ const Navbar = () => {
 
                   <span>Projects</span>
                 </m.a>
+
+                {/* Services */}
+
+                <m.div
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.43 }}
+                >
+                  <Link
+                    to="/services"
+                    onClick={() => setShowMenu(false)}
+                    className={`mt-2 flex items-center gap-4 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-300
+                  ${
+                    theme === "dark"
+                    ? "text-gray-300 hover:bg-white/5 hover:text-white"
+                    : "text-gray-600 hover:bg-black/5 hover:text-gray-900"
+                  }
+               `}
+                  >
+                    <span className="w-8 text-center">
+                      <FaBriefcase />
+                    </span>
+                    <span>Services</span>
+                  </Link>
+                </m.div>
 
                 {/*--------------------------------- Experience ---------------------------------------------*/}
 
