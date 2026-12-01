@@ -21,12 +21,13 @@ import {
 import { SiFramer, SiTailwindcss, SiMongodb } from "react-icons/si";
 
 import profileImg from "../assets/profile.avif";
-import projectImg1 from "../assets/project1.avif";
-import projectImg2 from "../assets/project2.avif";
-import projectImg3 from "../assets/project3.avif";
-import projectImg4 from "../assets/project4.avif";
-import projectImg5 from "../assets/project5.avif";
-import projectImg6 from "../assets/project6.avif";
+import projectImg1 from "../assets/EcomStore.png";
+import projectImg2 from "../assets/EduHub.png";
+import projectImg3 from "../assets/WeatherApp.png";
+import projectImg4 from "../assets/portfolioImg.png";
+import projectImg5 from "../assets/TranslateApp.png";
+import projectImg6 from "../assets/CodeReviewer.png";
+import projectImg7 from "../assets/InterviewPilotImg.png";
 
 export const assets = {
   profileImg,
@@ -170,7 +171,7 @@ export const projects = [
     title: "InterviewPilot",
     description:
       "An AI-powered mock interview platform that analyzes resumes, generates personalized questions, evaluates answers, and provides final interview feedback.",
-    image: projectImg6,
+    image: projectImg7,
     tech: [
       "React",
       "Node.js",
