@@ -1,88 +1,111 @@
-import { motion } from "framer-motion";
-import { ArrowDownRight, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowDownRight,
+  Code2,
+  Globe2,
+  ShoppingBag,
+  Zap,
+} from "lucide-react";
+
+const highlights = [
+  { value: "01", label: "Frontend Experiences", icon: Code2 },
+  { value: "02", label: "Full Stack Development", icon: ShoppingBag },
+  { value: "03", label: "Responsive Websites", icon: Globe2 },
+  { value: "04", label: "Custom Solutions", icon: Zap },
+];
 
 const ServicesHero = () => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reveal = (delay = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 24 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.65,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: "easeOut",
+    },
+  });
+
   return (
-    <section className="relative isolate overflow-hidden px-5 pb-20 pt-32 sm:px-10 sm:pb-28 sm:pt-40">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--bg)] px-5 pb-8 pt-28 text-[var(--text)] transition-colors duration-300 sm:px-10 sm:pt-32 lg:px-16">
 
-      {/* Background Effects */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 -top-32 h-[400px] w-[400px] rounded-full bg-emerald-500/10 blur-[120px]" />
-        <div className="absolute -left-40 bottom-0 h-[300px] w-[300px] rounded-full bg-green-500/10 blur-[100px]" />
+      {/* Main Composition */}
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center py-10">
 
-        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(16,185,129,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.5)_1px,transparent_1px)] [background-size:55px_55px]" />
-      </div>
-
-      <div className="mx-auto max-w-6xl">
-
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+        {/* Intro */}
+        <motion.p
+          {...reveal()}
+          className="relative z-20 mb-8 text-center text-[9px] font-semibold uppercase tracking-[0.22em] text-[var(--text)] opacity-60 sm:mb-10 sm:text-[11px] sm:tracking-[0.25em]"
         >
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2">
-            <Sparkles size={14} className="text-emerald-500" />
+          Creative Development For A Digital World
+        </motion.p>
 
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-500 sm:text-sm">
-              What I Do
-            </span>
-          </div>
-
-          {/* Heading */}
-          <h1 className="mt-8 max-w-5xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-6xl lg:text-7xl">
-            Turning ideas into
-            <span className="block bg-gradient-to-r from-emerald-400 via-green-500 to-teal-400 bg-clip-text text-transparent">
-              digital experiences.
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="mt-7 max-w-2xl text-base leading-8 opacity-65 sm:text-lg">
-            I create modern, responsive and user-focused web applications
-            using the MERN stack. From frontend experiences to backend
-            functionality, I focus on building solutions that are clean,
-            practical and reliable.
+        {/* Browser Artwork */}
+        <motion.div
+          {...reveal(0.1)}
+          className="absolute left-1/2 top-1/2 z-0 h-[230px] w-[145px] -translate-x-1/2 -translate-y-1/2 sm:h-[310px] sm:w-[200px] lg:h-[360px] lg:w-[235px]"
+        >
+          <p className="mt-3 text-center text-[8px] font-medium uppercase tracking-[0.2em] text-[var(--text)] opacity-50">
+            Designed to perform · RY
           </p>
-
-          {/* Actions */}
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-
-            <a
-              href="#services-list"
-              className="group inline-flex items-center gap-3 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-1 hover:bg-emerald-400 hover:shadow-emerald-500/30"
-            >
-              Explore Services
-
-              <ArrowDownRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1"
-              />
-            </a>
-
-            <span className="text-sm opacity-50">
-              Let's build something meaningful.
-            </span>
-
-          </div>
-
-          {/* Bottom Highlight */}
-          <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-[var(--border)] pt-7 sm:mt-20">
-            {["Frontend Development", "MERN Stack", "Responsive Design"].map(
-              (item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-medium tracking-wide opacity-60 sm:text-sm">
-                    {item}
-                  </span>
-                </div>
-              )
-            )}
-          </div>
-
         </motion.div>
 
+        {/* Main Heading */}
+        <motion.div
+          {...reveal(0.15)}
+          className="pointer-events-none relative z-10"
+        >
+          <h1 className="text-center text-[clamp(2.8rem,9.5vw,9rem)] font-black uppercase leading-[0.9] tracking-[-0.075em] text-[var(--text)]">
+            <span className="block">Digital</span>
+
+            <span className="block opacity-55">
+              Experiences
+            </span>
+          </h1>
+        </motion.div>
+
+        {/* CTA */}
+        <motion.div
+          {...reveal(0.25)}
+          className="relative z-20 mt-16 flex justify-center sm:mt-20 lg:mt-24"
+        >
+          <a
+            href="#services-list"
+            className="group inline-flex items-center gap-3 bg-[#20c879] px-7 py-3.5 text-[10px] font-bold uppercase tracking-[0.17em] text-black transition-colors duration-200 hover:bg-[#17b96d] sm:px-8 sm:py-4 sm:text-xs"
+          >
+            Discover What I Do
+
+            <ArrowDownRight
+              size={16}
+              className="transition-transform duration-200 group-hover:translate-x-1 group-hover:translate-y-1"
+            />
+          </a>
+        </motion.div>
       </div>
+
+      {/* Bottom Highlights */}
+      <motion.div
+        {...reveal(0.1)}
+        className="relative z-20 mx-auto mt-auto grid w-full max-w-6xl grid-cols-2 gap-x-5 gap-y-6 border-t border-[var(--text)]/15 pt-6 transition-colors duration-300 sm:grid-cols-4 sm:gap-8 sm:pt-7"
+      >
+        {highlights.map(({ value, label, icon: Icon }) => (
+          <div key={value} className="min-w-0">
+            <div className="mt-2 flex items-center gap-2.5">
+              <Icon
+                size={17}
+                strokeWidth={1.6}
+                className="shrink-0 text-[#20b875]"
+              />
+
+              <p className="text-[10px] font-semibold uppercase leading-5 tracking-[0.08em] text-[var(--text)] opacity-75 sm:text-xs sm:tracking-[0.12em]">
+                {label}
+              </p>
+            </div>
+          </div>
+        ))}
+      </motion.div>
     </section>
   );
 };

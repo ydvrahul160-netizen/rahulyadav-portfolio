@@ -2,8 +2,14 @@ import { useEffect } from "react";
 
 import ServicesHero from "../components/services/ServicesHero";
 import ServicesList from "../components/services/ServicesList";
-import DevelopmentProcess from "../components/services/DevelopmentProcess";
 import ServicesCTA from "../components/services/ServicesCTA";
+import PricingPlans from "../components/services/PricingPlans";
+
+import FeaturedProjects from "../components/services/FeaturedProjects";
+import ServicesFAQ from "../components/services/ServicesFAQ";
+import ServicesContact from "../components/services/ServicesContact";
+import ServicesFooter from "../components/services/ServicesFooter";
+
 
 const Services = () => {
   useEffect(() => {
@@ -11,11 +17,16 @@ const Services = () => {
   }, []);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[var(--bg)] text-[var(--text)]">
+    <main className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <ServicesHero />
       <ServicesList />
-      <DevelopmentProcess />
+      <PricingPlans />
+      
+      <FeaturedProjects />
+      <ServicesFAQ />
       <ServicesCTA />
+      <ServicesContact />
+      <ServicesFooter />
     </main>
   );
 };
