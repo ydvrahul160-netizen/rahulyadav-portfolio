@@ -40,7 +40,7 @@ const Projects = () => {
           {projects.map((project, index) => (
             <div
               key={project.id || index}
-              className="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
+              className="w-[100%] shrink-0 snap-start sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
             >
               <ProjectCards {...project} />
             </div>

@@ -196,9 +196,10 @@ const Footer = () => {
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs"></div>
 
-          <p className="text-xs opacity-65">
-            Crafted with <span className="text-red-400">♥</span> and code.
-          </p>
+          <Link to="/terms-and-conditions">Terms & Conditions</Link>
+
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <p className="opacity-65 transition-colors hover:text-emerald-500 hover:opacity-100">India</p>
         </div>
       </div>
     </footer>

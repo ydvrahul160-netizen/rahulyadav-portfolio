@@ -8,14 +8,14 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen bg-gray-100 dark:bg-[#080808] text-gray-900 dark:text-white px-3 sm:px-5 lg:px-8 py-3 sm:py-5 overflow-hidden"
+      className=" relative min-h-screen bg-gray-100 dark:bg-[#080808] text-gray-900 dark:text-white px-3 sm:px-5 lg:px-8 py-3 sm:py-5 overflow-hidden"
     >
       {/* MAIN EDITORIAL CARD */}
-      <div className="relative min-h-[calc(100vh-24px)] sm:min-h-[calc(100vh-40px)] overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/10 bg-white dark:bg-[#101010] shadow-2xl">
+      {/* <div className=" min-h-[calc(100vh-24px)] sm:min-h-[calc(100vh-40px)] overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/10 bg-white dark:bg-black shadow-2xl"> */}
         {/* Background glow */}
-        <div className="absolute -top-40 left-1/3 w-[500px] h-[500px] rounded-full bg-white/50 blur-[140px]" />
+        <div className="absolute -top-40 left-1/3 w-[500px] h-[500px] rounded-full bg-black/50 blur-[140px]" />
 
-        <div className="absolute -bottom-40 right-0 w-[450px] h-[450px] rounded-full bg-white/20 blur-[140px]" />
+        <div className="absolute -bottom-40 right-0 w-[450px] h-[450px] rounded-full bg-black/20 blur-[140px]" />
 
         {/* --------------------------------- HUGE BACKGROUND TEXT ----------------------------------------- */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
@@ -216,8 +216,8 @@ const Hero = () => {
         </m.a>
 
         {/* Bottom line */}
-        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white to-transparent" />
-      </div>
+        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-black dark:via-white to-transparent" />
+      {/* </div> */}
     </section>
   );
 };

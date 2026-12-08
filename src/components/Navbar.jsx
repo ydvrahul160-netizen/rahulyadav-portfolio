@@ -1,7 +1,8 @@
 import { FaBars } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { m, AnimatePresence } from "motion/react";
+import { FaWhatsapp } from "react-icons/fa";
 import {
   FaHouse,
   FaUser,
@@ -17,6 +18,7 @@ import { Link } from "react-router-dom";
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const settingsRef = useRef(null);
   const [showFeaturePopup, setShowFeaturePopup] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -33,12 +35,26 @@ const Navbar = () => {
     };
   }, [showMenu]);
 
+  useEffect(() => {
+  const handleOutsideClick = (event) => {
+    if (
+      settingsRef.current &&
+      !settingsRef.current.contains(event.target)
+    ) {
+      setShowSettings(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleOutsideClick);
+
+  return () => {
+    document.removeEventListener("mousedown", handleOutsideClick);
+  };
+}, []);
+
   return (
     <nav className="fixed w-full z-50 py-8 flex justify-center px-3 sm:px-6 pt-3 sm:pt-6">
-      <div
-        className=" w-full max-w-[1400px] rounded-2xl 
-          px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center relative  dark:shadow-white/5"
-      >
+      <div className="w-full max-w-[1800px] rounded-2xl px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center relative dark:shadow-white/5">
         <div>
           <a
             href="#"
@@ -60,10 +76,10 @@ const Navbar = () => {
         </div>
 
         {/*--------------------------------- desktop menu ---------------------------------------*/}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-4 xl:gap-15 px-20 py-2 rounded-2xl border border-gray-300/20 dark:border-white/10 bg-white/70 dark:bg-[#161b22]/80 backdrop-blur-md shadow-sm">
           <a
             href="#home"
-            className=" theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400   transition duration-300 group"
+            className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400   transition duration-300 group"
           >
             Home
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
@@ -71,7 +87,7 @@ const Navbar = () => {
 
           <a
             href="#about"
-            className="theme-heading  relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+            className="theme-heading  relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
             About
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
@@ -79,7 +95,7 @@ const Navbar = () => {
 
           <a
             href="#skills"
-            className=" theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+            className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
             Skills
             <span className=" absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
@@ -87,7 +103,7 @@ const Navbar = () => {
 
           <a
             href="#projects"
-            className=" theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+            className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
             Projects
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
@@ -95,7 +111,7 @@ const Navbar = () => {
 
           <a
             href="#work"
-            className=" theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+            className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
             Experience
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
@@ -104,7 +120,7 @@ const Navbar = () => {
           {/* services btn */}
           <Link
             to="/services"
-            className="theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+            className="relative font-sm text-xl text-blue hover:text-yellow-400 transition duration-300 group"
           >
             Services
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
@@ -112,14 +128,35 @@ const Navbar = () => {
 
           <a
             href="#contact"
-            className=" theme-heading relative font-sm text-xl text-gray-300 hover:text-yellow-400 transition duration-300 group"
+            className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
             Contact
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
+        </div>
+        {/* Right Side Actions */}
+        <div className="hidden lg:flex items-center gap-3 ml-auto relative">
+          {/* WhatsApp Button */}
+          <a
+            href="https://wa.me/91XXXXXXXXXX"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="hidden lg:flex items-center justify-center w-11 h-11 rounded-xl border border-green-500/30 bg-green-500/10 text-green-500 hover:bg-green-500 hover:text-white transition-all duration-300"
+          >
+            <FaWhatsapp className="text-xl" />
+          </a>
+
+          {/* Contact Button */}
+          <a
+            href="#contact"
+            className="hidden lg:flex items-center justify-center px-5 py-2.5 rounded-xl border border-black/10 dark:border-white/10 theme-bg3 theme-heading hover:bg-yellow-400 hover:text-black transition-all duration-300 text-sm font-medium"
+          >
+            Contact
+          </a>
 
           {/* setting icon and function */}
-          <div className=" relative hidden md:block">
+          <div className="relative" ref={settingsRef}>
             <button
               onClick={() => setShowSettings(!showSettings)}
               className={`
@@ -211,6 +248,8 @@ const Navbar = () => {
             <FaBars className="text-lg" />
           </button>
         </div>
+
+        {/* Main Navbar Container Close */}
       </div>
 
       {/*-------------------------------------- conditions to show menu when --------------------------------------------------*/}
@@ -414,8 +453,8 @@ const Navbar = () => {
                     className={`mt-2 flex items-center gap-4 rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-300
                   ${
                     theme === "dark"
-                    ? "text-gray-300 hover:bg-white/5 hover:text-white"
-                    : "text-gray-600 hover:bg-black/5 hover:text-gray-900"
+                      ? "text-gray-300 hover:bg-white/5 hover:text-white"
+                      : "text-gray-600 hover:bg-black/5 hover:text-gray-900"
                   }
                `}
                   >

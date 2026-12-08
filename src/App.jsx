@@ -11,6 +11,9 @@ const Home = lazy(() => import("./pages/Home"));
 const Resume = lazy(() => import("./pages/Resume"));
 const AllProjects = lazy(() => import("./pages/AllProjects"));
 const Services = lazy(() => import("./pages/Services"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 const App = () => {
   const location = useLocation();
@@ -73,6 +76,12 @@ const App = () => {
             <Route path="/resume" element={<Resume />} />
             <Route path="/projects" element={<AllProjects />} />
             <Route path="/services" element={<Services />} />
+            <Route
+              path="/terms-and-conditions"
+              element={<TermsAndConditions />}
+            />
+
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           </Routes>
         </Suspense>
       </>

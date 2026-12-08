@@ -12,12 +12,12 @@ const ProjectCards = ({
     <article className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-gray-200 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-[#151515] sm:p-4">
 
       {/* Project Image */}
-      <div className="relative shrink-0 overflow-hidden rounded-[19px] bg-gray-100 dark:bg-[#202020]">
+      <div className="relative shrink-0 overflow-hidden rounded-[19px]  dark:bg-[#202020]">
         <img
           src={image}
           alt={`${title} project preview`}
           loading="lazy"
-          className="h-[240px] w-full object-cover sm:h-[250px] lg:h-[260px]"
+         className="h-[240px] w-full object-contain p-2 sm:h-[250px] lg:h-[260px]"
         />
 
         {live && (
