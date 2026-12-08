@@ -228,8 +228,8 @@ html {
   --theme-bg: #fce7f3;
   --theme-section-bg: #fdf2f8;
 
-  --theme-bg2: #bcd8ee;
-  --theme-bg3: #dbeafe;
+  --theme-bg2: gray;
+  --theme-bg3: gray;
 
   /* ---------- TEXT ---------- */
 
@@ -241,12 +241,6 @@ html {
 
   --theme-text-red: #dc2626;
   --theme-text-green: #16a34a;
-
-  /* ---------- NAVBAR ---------- */
-
-  --theme-logo-rahul: #111827;
-  --theme-logo-yadav: #eb2546;
-  --theme-nav-text: #111827;
 
   /* ---------- CARD / SURFACE ---------- */
 
@@ -294,7 +288,7 @@ html {
   --theme-section-bg: #fdf2f8;
 
   --theme-bg2: #bcd8ee;
-  --theme-bg3: #dbeafe;
+  --theme-bg3: #FFFFFF;
 
   /* ---------- TEXT ---------- */
 
@@ -640,3 +634,36 @@ select {
 /* =========================================================
    END DARK / LIGHT THEME CSS
    ========================================================= */
+
+   /* Projects Horizontal Scrollbar */
+.projects-track {
+  scrollbar-width: thin;
+  scrollbar-color: #a3a3a3 transparent;
+}
+
+.projects-track::-webkit-scrollbar {
+  height: 3px;
+}
+
+.projects-track::-webkit-scrollbar-track {
+  background: transparent;
+  margin-inline: 25%;
+}
+
+.projects-track::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 20px;
+}
+
+.projects-track::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
+
+/* Dark Theme */
+.dark .projects-track {
+  scrollbar-color: #525252 transparent;
+}
+
+.dark .projects-track::-webkit-scrollbar-thumb {
+  background: #525252;
+}

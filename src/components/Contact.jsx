@@ -89,16 +89,29 @@ const Contact = () => {
       className="min-h-screen bg-gray-100 dark:bg-[#080808] text-gray-900 dark:text-white px-3 sm:px-5 lg:px-8 py-16 sm:py-24 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <h2 className="theme-heading text-3xl font-black text-center mb-4">
-          Get In <span className="text-yellow-300">Touch</span>
-        </h2>
-        <p className="theme-text text-gray-400 text-center max-w-2xl mx-auto mb-16">
-          Have a project in mind or want to collaborate? Let's Talk!
-        </p>
+        {/* heading */}
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
+          <div>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+              Get In Touch
+            </p>
 
-        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+              Let's work together
+              <span className="text-yellow-500">.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+            Have a project in mind or an opportunity to discuss? I'd love to
+            hear from you.
+          </p>
+        </div>
+
+         {/* main */}
+      <div className="relative mx-auto grid w-full grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
           {/* CONTACT FORM */}
-          <div className="theme-bg3 glass rounded-3xl border border-gray-300 dark:border-gray-950 dark:bg-black/25 p-6 ">
+          <div className="theme-bg3 glass relative h-full rounded-3xl border border-[#E5E7EB] p-6 dark:border-gray-950 dark:bg-black/25">
             {/* monkey webp */}
             <m.img
               src={monkey}
@@ -113,8 +126,11 @@ const Contact = () => {
                   htmlFor="name"
                   className="theme-heading flex items-center gap-2 text-gray-300 mb-2"
                 >
-                  <User size={20} className="text-gray-600 dark:text-gray-300 shrink-0" />
-                  <span>Your Name</span>
+                  <User
+                    size={20}
+                    className="text-gray-600 dark:text-gray-300 shrink-0"
+                  />
+                  <span className="font-bold">Your Name</span>
                 </label>
                 <input
                   id="name"
@@ -123,7 +139,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Full Name"
-                  className="theme-text theme-bg w-full bg-[#111827] border border-white/10 rounded-xl px-4 py-3 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none placeholder:text-gray-400"
+                  className="theme-text w-full bg-gray-200/70 dark:bg-[#1C1C1E] dark:border-[#2D2D30] border border-[#E5E7EB] rounded-xl px-4 py-3 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none placeholder:text-gray-400"
                 />
                 {errors.name && (
                   <p className="text-red-400 text-sm mt-2">{errors.name}</p>
@@ -136,8 +152,11 @@ const Contact = () => {
                   htmlFor="email"
                   className="  theme-heading text-gray-300 mb-2 flex items-center gap-2"
                 >
-                  <Mail size={20} className="text-gray-600 dark:text-gray-300 shrink-0" />
-                  <span>Email Address</span>
+                  <Mail
+                    size={20}
+                    className="text-gray-600 dark:text-gray-300 shrink-0"
+                  />
+                  <span className="font-bold">Email Address</span>
                 </label>
                 <input
                   id="email"
@@ -146,7 +165,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Email"
-                  className="theme-text theme-bg w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none placeholder:text-gray-400"
+                  className="theme-text w-full bg-gray-200/70 dark:bg-[#1C1C1E] dark:border-[#2D2D30] border border-[#E5E7EB] rounded-xl px-4 py-3 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none placeholder:text-gray-400"
                 />
 
                 {errors.email && (
@@ -160,8 +179,11 @@ const Contact = () => {
                   htmlFor="message"
                   className="theme-heading text-gray-300 mb-2 flex items-center gap-2"
                 >
-                  <MessageSquare size={20} className="text-gray-600 dark:text-gray-300 shrink-0" />
-                  <span>Your Message</span>
+                  <MessageSquare
+                    size={20}
+                    className="text-gray-600 dark:text-gray-300 shrink-0"
+                  />
+                  <span className="font-bold">Your Message</span>
                 </label>
                 <textarea
                   id="message"
@@ -170,7 +192,7 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder="Message"
                   rows="4"
-                  className="theme-text theme-bg w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none placeholder:text-gray-400"
+                  className="theme-text w-full bg-gray-200/70 dark:bg-[#1C1C1E] dark:border-[#2D2D30] border border-[#E5E7EB] rounded-xl px-4 py-3 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 resize-none placeholder:text-gray-400"
                 />
 
                 {errors.message && (
@@ -197,15 +219,12 @@ const Contact = () => {
           </div>
 
           {/* CONTACT INFORMATION */}
-          <div className=" space-y-8">
-            <div className="theme-bg3 glass rounded-2xl p-6 flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gray-200/70 dark:bg-white/[0.06] border border-gray-300/70 dark:border-white/[0.08]">
+          <div className="flex h-full flex-col gap-5">
+            <div className="theme-bg3 glass flex flex-1 items-center gap-4 rounded-2xl p-6">
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#F3F4F6] dark:bg-white/[0.06] border border-white dark:border-white/[0.08]">
                 <FaMapMarkerAlt className="text-gray-600 dark:text-gray-300 text-xl" />
               </div>
 
-              {/* <div className="text-blue-400 text-2xl mr-4">
-                <FaMapMarkerAlt />
-              </div> */}
               <div>
                 <h3 className="theme-heading text-lg font-semibold mb-2">
                   Location
@@ -217,11 +236,10 @@ const Contact = () => {
             </div>
 
             <div className="theme-bg3 glass rounded-2xl p-6 flex items-start gap-4">
-
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gray-200/70 dark:bg-white/[0.06] border border-gray-300/70 dark:border-white/[0.08]">
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gray-200/70 dark:bg-white/[0.06] border border-white dark:border-white/[0.08]">
                 <FaEnvelope className="text-gray-600 dark:text-gray-300 text-xl" />
               </div>
-              
+
               <div>
                 <h3 className="theme-heading text-lg font-semibold mb-2">
                   Email
@@ -236,7 +254,7 @@ const Contact = () => {
             </div>
 
             <div className="theme-bg3 glass rounded-2xl p-6 flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gray-200/70 dark:bg-white/[0.06] border border-gray-300/70 dark:border-white/[0.08]">
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-gray-200/70 dark:bg-white/[0.06] border border-white dark:border-white/[0.08]">
                 <FaPhone className="text-gray-600 dark:text-gray-300 text-xl" />
               </div>
               <div>
@@ -253,17 +271,17 @@ const Contact = () => {
             </div>
 
             {/* Social Icons */}
-            <div className="theme-bg3 pt-4 glass rounded-2xl p-6 flex items-start gap-4">
-              <h3 className="theme-heading text-lg font-semibold mb-4">
+            <div className="theme-bg3 pt-6 glass rounded-2xl p-6 flex items-start gap-4 justify-center items-center">
+              <h3 className="theme-heading pt-5 text-lg font-semibold mb-4">
                 Let's Connect
               </h3>
-              <div className="flex space-x-4">
+              <div className="flex space-x-4 pt-3">
                 <a
                   href="https://github.com/ydvrahul160-netizen"
                   aria-label="Visit Rahul Yadav on GitHub"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-full bg-gray-600 flex items-center justify-center text-blue-400 hover:bg-black hover:text-white transition duration-300"
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center text-black dark:text-white hover:bg-black/80 hover:text-white transition duration-300"
                 >
                   <FaGithub size={22} />
                 </a>
@@ -273,7 +291,7 @@ const Contact = () => {
                   aria-label="Visit Rahul Yadav on LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-full bg-gray-600 flex items-center justify-center text-blue-400 hover:bg-blue-400 hover:text-white transition duration-300"
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center text-black dark:text-white hover:bg-black/80 hover:text-white transition duration-300"
                 >
                   <FaLinkedin size={22} />
                 </a>

@@ -9,16 +9,23 @@ const Skills = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* section heading */}
-        <div className="text-center mb-16 sm:mb-20">
-          <h2 className="theme-heading text-3xl font-bold text-center mb-4">
-            My
-            <span className="text-yellow-300"> Skills</span>
-          </h2>
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
+  <div>
+    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+      My Expertise
+    </p>
 
-          <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
-            Technologies I work with to bring ideas to life
-          </p>
-        </div>
+    <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+      Technologies I work with
+      <span className="text-yellow-500">.</span>
+    </h2>
+  </div>
+
+  <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+    Tools and technologies I use to build responsive, functional and
+    user-focused web applications.
+  </p>
+</div>
 
         {/* skills cards */}
         <div className="max-w-5xl mx-auto space-y-16 sm:space-y-20">
@@ -57,7 +64,7 @@ const Skills = () => {
               </span>
 
               {/* skill card */}
-              <div className="relative theme-bg3 rounded-3xl border border-gray-300 dark:border-gray-950 dark:bg-black/25 p-5 sm:p-6 md:p-8 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(59,130,246,.2)] transition-all duration-300 cursor-pointer group">
+              <div className="relative theme-bg3 rounded-3xl border border-[#E5E7EB] dark:border-gray-950 dark:bg-black/25 p-5 sm:p-6 md:p-8 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(59,130,246,.2)] transition-all duration-300 cursor-pointer group">
                 {/* icon and title */}
                 <div className="flex items-center mb-4 gap-3 sm:gap-4">
                   {/* icon background */}
@@ -71,7 +78,7 @@ const Skills = () => {
                 </div>
 
                 {/* description */}
-                <p className="theme-text text-sm sm:text-base text-gray-400 mb-4 leading-relaxed">
+                <p className="theme-text text-sm sm:text-base text-[#6B7280] mb-4 leading-relaxed">
                   {skill.description}
                 </p>
 
@@ -106,7 +113,7 @@ const Skills = () => {
                   {skill.tags.map((tech) => (
                     <span
                       key={tech}
-                      className="theme-text theme-bg2 px-3 py-1 bg-white/5 rounded-full border border-white/10 hover:bg-sky-500/20 transition text-xs sm:text-sm"
+                      className="theme-text px-3 py-1 bg-gray-200/70 dark:bg-[#1C1C1E] dark:border-[#2D2D30] rounded-full border border-[#E5E7EB] hover:bg-sky-500/20 transition text-xs sm:text-sm"
                     >
                       {tech}
                     </span>

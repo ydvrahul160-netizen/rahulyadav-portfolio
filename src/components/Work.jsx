@@ -10,17 +10,23 @@ const Work = () => {
     >
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
-        <div className="text-center mb-20">
-          <h2 className="theme-heading text-3xl font-bold text-center mb-4">
-            Journey &
-            <span className="text-yellow-300"> Learning Experience</span>
-          </h2>
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
+  <div>
+    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+      My Journey
+    </p>
 
-          <p className="theme-text max-w-2xl mx-auto text-sm sm:text-base leading-7">
-            Every step is a new opportunity to learn, build, and grow. Here's my
-            journey through development, projects, and continuous learning.
-          </p>
-        </div>
+    <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+      Work & Learning Experience
+      <span className="text-yellow-500">.</span>
+    </h2>
+  </div>
+
+  <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+    My learning journey, practical projects, training and experiences
+    that have shaped my development skills.
+  </p>
+</div>
 
         {/* Timeline */}
         <div className="relative max-w-5xl mx-auto">
@@ -83,7 +89,7 @@ const Work = () => {
                     {data.company}
                   </p>
 
-                  <p className="theme-text text-sm sm:text-base leading-7">
+                  <p className="text-[#6B7280] text-sm sm:text-base leading-7">
                     {data.description}
                   </p>
                 </div>

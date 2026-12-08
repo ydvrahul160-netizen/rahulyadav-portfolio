@@ -2,8 +2,6 @@ import { m } from "motion/react";
 import { aboutInfo } from "../assets/assets";
 // import myphoto from "../assets/myphoto.png";
 import profileImg1 from "../assets/profileImg1.webp";
-import profileImg1_450 from "../assets/profileImg1-450.webp";
-import profileImg1_780 from "../assets/profileImg1-780.webp";
 // import ProfileCard from "./ProfileCard";
 import { FaCode } from "react-icons/fa";
 
@@ -15,15 +13,27 @@ const About = () => {
     >
       <div className=" max-w-7xl mx-auto px-6 lg:px-10">
         {/****************************** HEADING **********************************/}
-        <h2 className="theme-heading text-3xl font-bold text-center mb-4">
-          About <span className="text-yellow-300">Me</span>
-        </h2>
-        <p className=" text-gray-400 text-center max-w-2xl mx-auto mb-10 md:mb-5">
-          Get to know more about my background and passion
-        </p>
+
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
+          <div>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+              About Me
+            </p>
+
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+              A little about myself
+              <span className="text-yellow-500">.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+            My background, interests and approach to learning, problem-solving
+            and building meaningful digital experiences.
+          </p>
+        </div>
 
         {/******************************** IMAGE + MY JOURNEY  **************************/}
-        <div className="flex flex-col md:flex-row md:items-start items-center gap-4">
+        <div className="flex w-full flex-col items-center gap-6 md:flex-row md:items-stretch lg:gap-8">
           {/* IMAGE */}
           {/* RIGHT CONTENT: PROFILE */}
           <m.div
@@ -42,17 +52,11 @@ const About = () => {
             <div className="relative mx-auto w-[85%] max-w-[360px] overflow-hidden rounded-[28px] border border-black/[0.08] bg-[#E9EDE5] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.12)] dark:border-white/[0.10] dark:bg-[#171B16] dark:shadow-[0_30px_100px_rgba(0,0,0,0.4)] sm:max-w-[400px] sm:rounded-[36px] sm:p-3 lg:w-full lg:max-w-[380px]">
               <m.img
                 src={profileImg1}
-                srcSet={`${profileImg1_450} 450w, ${profileImg1_780} 780w, ${profileImg1} 900w`}
+                srcSet={`${profileImg1} 450w, ${profileImg1} 780w, ${profileImg1} 900w`}
                 sizes="(max-width: 640px) 100vw, 450px"
                 alt="Rahul Yadav - Full Stack Developer"
                 loading="lazy"
                 decoding="async"
-                animate={{ y: [0, -6, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
                 className="relative aspect-[4/5] w-full rounded-[22px] object-cover object-center sm:rounded-[28px]"
               />
 
@@ -117,29 +121,14 @@ const About = () => {
               </p>
 
               {/* CARDS */}
-              <m.div
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.2 }}
-                variants={{
-                  hidden: {},
-                  show: {
-                    transition: {
-                      staggerChildren: 0.15,
-                    },
-                  },
-                }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
-              >
+              <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 {aboutInfo.map((data, index) => (
                   <m.div
                     key={index}
-                    initial={{ opacity: 0, y: 60 }}
-                    whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 + index * 0.2 }}
                     whileHover={{ rotate: 0, scale: 1.02 }}
                     className={`
-                      relative theme-bg3 rounded-3xl border border-gray-300 dark:border-gray-950 dark:bg-black/25 p-6 hover:-translate-y-3 hover:shadow-[0_0_30px_rgba(59,130,246,.2)] transition-all duration-300 cursor-pointer group
+                      relative theme-bg3 rounded-3xl border border-[#E5E7EB] dark:border-gray-950 dark:bg-black/25 p-6 hover:-translate-y-3 hover:shadow-[0_0_30px_rgba(59,130,246,.2)] transition-all duration-300 cursor-pointer group
                       ${index === 0 ? "rotate-[-4deg] md:-mt-6 shadow-xl" : ""}
                       ${index === 1 ? "rotate-[3deg] md:-mt-6 shadow-xl" : ""}
                       ${index === 2 ? "rotate-[-3deg] md:-mt-6 shadow-xl" : ""}
@@ -147,16 +136,16 @@ const About = () => {
                   >
                     <div className="flex items-center justify-center sm:justify-center mb-4 gap-3 sm:gap-4">
                       {/* icon background */}
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-gray-200/70 dark:bg-white/[0.06] border border-gray-300/70 dark:border-white/[0.08] shrink-0">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-[#F3F4F6] dark:bg-white/[0.06] border border-gray-300/70 dark:border-white/[0.08] shrink-0">
                         <data.icon className="w-5 h-5 sm:w-6 sm:h-6 text-gray-600 dark:text-gray-300" />
                       </div>
                     </div>
 
-                    <h3 className="theme-heading text-xl font-semibold mb-3">
+                    <h3 className="text-[#111827] dark:text-[#F9FAFB] text-xl font-semibold mb-3">
                       {data.title}
                     </h3>
 
-                    <p className="text-gray-400">{data.description}</p>
+                    <p className="text-[#6B7280]">{data.description}</p>
                   </m.div>
                 ))}
               </m.div>

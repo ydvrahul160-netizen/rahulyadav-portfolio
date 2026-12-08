@@ -1,155 +1,63 @@
-import { useRef, useState } from "react";
 import { FaArrowRight } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 import { projects } from "../assets/assets";
 import ProjectCards from "./ProjectCards";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import {
-  Autoplay,
-  EffectCoverflow,
-  Mousewheel,
-  Pagination,
-} from "swiper/modules";
-
-import "swiper/css";
-import "swiper/css/effect-coverflow";
-import "swiper/css/pagination";
-import { Link } from "react-router-dom";
-
 const Projects = () => {
-  const swiperRef = useRef(null);
-  const [currentSlide, setCurrentSlide] = useState(1);
-
   return (
     <section
       id="projects"
-      className=" bg-gray-100 dark:bg-[#080808] text-gray-900 dark:text-white px-3 sm:px-5 lg:px-8 py-16 sm:py-24 overflow-hidden"
+      className="overflow-hidden bg-gray-100 px-3 py-16 text-gray-900 dark:bg-[#080808] dark:text-white sm:px-5 sm:py-24 lg:px-8"
     >
-      {/* Main Container */}
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+
         {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          {/* <span className="mb-3 inline-block text-sm font-medium uppercase tracking-[0.2em] text-sky-400">
-            My Work
-          </span> */}
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end sm:gap-8">
 
-          <h2 className="theme-heading text-3xl font-bold text-center mb-4">
-            My <span className="text-yellow-300">Projects</span>
-          </h2>
+          <div>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+              My Work
+            </p>
 
-          <p className="theme-text mt-4 text-sm leading-6 text-gray-400 sm:text-base">
-            A selection of projects I have built using modern web technologies,
-            focusing on clean design, performance, and real-world functionality.
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+              The Projects
+              <span className="text-yellow-500">.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+            A collection of digital experiences built with modern technologies,
+            thoughtful design and practical functionality.
           </p>
+
         </div>
 
-        {/* Projects Slider */}
-        <div className="mx-auto mt-10 w-full max-w-6xl sm:mt-14 lg:mt-16">
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            onSlideChange={(swiper) => {
-              setCurrentSlide(swiper.realIndex + 1);
-            }}
-            modules={[Autoplay, EffectCoverflow, Mousewheel, Pagination]}
-            effect="coverflow"
-            centeredSlides
-            loop
-            grabCursor
-            watchSlidesProgress
-            mousewheel={{
-              forceToAxis: true,
-              releaseOnEdges: true,
-              sensitivity: 0.8,
-            }}
-            autoplay={{
-              delay: 3500,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            pagination={{
-              clickable: true,
-            }}
-            coverflowEffect={{
-              rotate: 0,
-              stretch: 0,
-              depth: 120,
-              modifier: 1.5,
-              scale: 0.9,
-              slideShadows: false,
-            }}
-            breakpoints={{
-              0: {
-                slidesPerView: 1,
-              },
-              640: {
-                slidesPerView: 1,
-              },
-              768: {
-                slidesPerView: 2,
-              },
-              1024: {
-                slidesPerView: 3,
-              },
-            }}
-            className="projects-swiper !pb-10"
-          >
-            {projects.map((project, index) => (
-              <SwiperSlide key={project.id || index} className="h-auto">
-                <ProjectCards {...project} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          {/* Slider Controls */}
-          <div className="relative mt-6 flex items-center justify-center">
-            {/* Previous */}
-            {/* <button
-              type="button"
-              onClick={() => swiperRef.current?.slidePrev()}
-              aria-label="Previous project"
-              className="absolute left-0 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/20 text-gray-300 backdrop-blur-sm transition-all duration-300 hover:border-yellow-300/50 hover:bg-yellow-300 hover:text-black sm:left-2 sm:h-11 sm:w-11 lg:left-0"
+        {/* Projects Horizontal Layout */}
+        <div
+          className="projects-track flex items-stretch gap-5 overflow-x-auto scroll-smooth pb-5 snap-x snap-mandatory sm:gap-6"
+        >
+          {projects.map((project, index) => (
+            <div
+              key={project.id || index}
+              className="w-[86%] shrink-0 snap-start sm:w-[48%] lg:w-[calc((100%-3rem)/3)]"
             >
-              <FaArrowLeft className="text-xs sm:text-sm" />
-            </button> */}
-
-            {/* Counter */}
-            <div className="flex items-center gap-2 text-sm">
-              <span className="font-semibold text-sky-300">
-                {String(currentSlide).padStart(2, "0")}
-              </span>
-
-              <span className="text-gray-500">/</span>
-
-              <span className="text-gray-400">
-                {String(projects.length).padStart(2, "0")}
-              </span>
+              <ProjectCards {...project} />
             </div>
-
-            {/* Next */}
-            {/* <button
-              type="button"
-              onClick={() => swiperRef.current?.slideNext()}
-              aria-label="Next project"
-              className="absolute right-0 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/20 text-gray-300 backdrop-blur-sm transition-all duration-300 hover:border-yellow-300/50 hover:bg-yellow-300 hover:text-black sm:right-2 sm:h-11 sm:w-11 lg:right-0"
-            >
-              <FaArrowRight className="text-xs sm:text-sm" />
-            </button> */}
-          </div>
+          ))}
         </div>
 
         {/* View All Projects */}
-        <div className="mt-12 text-center sm:mt-14">
+        <div className="mt-10 flex justify-center sm:mt-12">
           <Link
             to="/projects"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-black to-gray-600 px-6 py-2 font-semibold text-white transition-all duration-300 hover:bg-sky-300 hover:shadow-lg shadow-lg shadow-white/10 hover:shadow-sky-400/20 hover:scale-[1.02] sm:px-6 sm:py-3 text-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-gray-700 dark:border-white/10 dark:bg-white dark:text-black dark:hover:bg-gray-200"
           >
             View All Projects
-            <FaArrowRight className="text-sm" />
+            <FaArrowRight className="text-xs" />
           </Link>
         </div>
+
       </div>
     </section>
   );

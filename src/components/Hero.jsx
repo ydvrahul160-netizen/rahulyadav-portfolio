@@ -1,8 +1,6 @@
 import { m } from "motion/react";
 import { TypeAnimation } from "react-type-animation";
 import profileImg1 from "../assets/profileImg1.webp";
-import profileImg1_450 from "../assets/profileImg1-450.webp";
-import profileImg1_780 from "../assets/profileImg1-780.webp";
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowDown } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -15,9 +13,9 @@ const Hero = () => {
       {/* MAIN EDITORIAL CARD */}
       <div className="relative min-h-[calc(100vh-24px)] sm:min-h-[calc(100vh-40px)] overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/10 bg-white dark:bg-[#101010] shadow-2xl">
         {/* Background glow */}
-        <div className="absolute -top-40 left-1/3 w-[500px] h-[500px] rounded-full bg-purple-700/10 blur-[140px]" />
+        <div className="absolute -top-40 left-1/3 w-[500px] h-[500px] rounded-full bg-white/50 blur-[140px]" />
 
-        <div className="absolute -bottom-40 right-0 w-[450px] h-[450px] rounded-full bg-blue-700/10 blur-[140px]" />
+        <div className="absolute -bottom-40 right-0 w-[450px] h-[450px] rounded-full bg-white/20 blur-[140px]" />
 
         {/* --------------------------------- HUGE BACKGROUND TEXT ----------------------------------------- */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
@@ -25,7 +23,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
-            className="absolute whitespace-nowrap text-[18vw] sm:text-[20vw] lg:text-[18vw] font-black tracking-[-0.08em] text-black/[0.08] dark:text-white/[0.12] uppercase"
+            className="absolute whitespace-nowrap text-[15vw] sm:text-[15vw] lg:text-[15vw] font-black tracking-[-0.08em] text-black/[0.08] dark:text-white/[0.12] uppercase"
           >
             DEVELOPER
           </m.h1>
@@ -51,24 +49,16 @@ const Hero = () => {
             className="relative z-10 -translate-y-20 sm:-translate-y-12 lg:-translate-y-4"
           >
             {/* Image glow */}
-            <div className="absolute inset-10 bg-purple-600/20 blur-[80px]" />
+            <div className="absolute inset-10 bg-black dark:bg-white blur-[80px]" />
 
             <m.img
               src={profileImg1}
-              srcSet={`${profileImg1_450} 450w, ${profileImg1_780} 780w, ${profileImg1} 900w`}
+              srcSet={`${profileImg1} 450w, ${profileImg1} 780w, ${profileImg1} 900w`}
               sizes="(max-width: 639px) 260px, (max-width: 1023px) 330px, 390px"
               alt="Rahul Yadav"
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              // animate={{
-              //   y: [0, -8, 0],
-              // }}
-              // transition={{
-              //   duration: 4,
-              //   repeat: Infinity,
-              //   ease: "easeInOut",
-              // }}
               className="relative w-[260px] h-[360px] sm:w-[330px] sm:h-[440px] lg:w-[390px] lg:h-[500px]
                 object-cover rounded-[20px] grayscale-[20%] shadow-[0_30px_100px_rgba(0,0,0,0.7)] "
             />
@@ -83,7 +73,7 @@ const Hero = () => {
           className=" absolute z-20 left-6 sm:left-12 lg:left-16 top-[38%] lg:top-[40%]"
         >
           <div
-            className=" text-purple-500 text-[45px] sm:text-[70px] lg:text-[100px] leading-none font-semibold  tracking-[-0.05em] "
+            className="text-black/70 dark:text-gray-400 text-[45px] sm:text-[70px] lg:text-[100px] leading-none font-semibold  tracking-[-0.05em] "
             style={{
               fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
             }}
@@ -99,7 +89,7 @@ const Hero = () => {
           className=" absolute z-20 right-4 sm:right-10 lg:right-14 top-[48%] lg:top-[44%] "
         >
           <div
-            className=" text-purple-500 text-[40px] sm:text-[65px] lg:text-[95px] leading-none font-semibold  tracking-[-0.05em]"
+            className=" text-black/70 dark:text-gray-400 text-[40px] sm:text-[65px] lg:text-[95px] leading-none font-semibold  tracking-[-0.05em]"
             style={{
               fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
             }}
@@ -115,7 +105,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className=" absolute z-20 left-6 sm:left-12  lg:left-16  bottom-20 sm:bottom-16  max-w-[280px]  sm:max-w-[340px]"
         >
-          <h2 className=" theme-heading text-3xl sm:text-3xl lg:text-4xl font-light tracking-tight">
+          <h2 className=" theme-heading text-3xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
             Hi, I'm Rahul.
           </h2>
 
@@ -142,7 +132,7 @@ const Hero = () => {
           <div className="flex flex-wrap gap-3 mt-5">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-emerald-500 dark:text-black text-white text-xs sm:text-sm font-medium
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-gray-500 dark:text-gray-300 text-white text-xs sm:text-sm font-bold
                 hover:opacity-90 hover:scale-[1.02] transition-all duration-300"
             >
               View Projects
@@ -204,7 +194,7 @@ const Hero = () => {
           <div className="flex flex-wrap gap-3 mt-5">
             <Link
               to="/resume"
-              className=" inline-flex items-center justify-center px-5 py-1.5 rounded-lg border theme-border theme-text bg-black/[0.1] dark:bg-white/[0.03]  text-xs sm:text-sm font-medium hover:theme-card hover:theme-heading  transition-all duration-300"
+              className=" inline-flex items-center justify-center px-5 py-1.5 rounded-lg  bg-black/10 dark:bg-white/3  text-xs sm:text-sm font-medium hover:theme-card hover:theme-heading  transition-all duration-300"
             >
               Resume
             </Link>
@@ -226,7 +216,7 @@ const Hero = () => {
         </m.a>
 
         {/* Bottom line */}
-        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500/60 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white to-transparent" />
       </div>
     </section>
   );
