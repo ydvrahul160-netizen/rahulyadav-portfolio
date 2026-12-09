@@ -1,9 +1,5 @@
 import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import {
   Code2,
@@ -159,11 +155,7 @@ const ServiceVisual = ({ type, reducedMotion }) => {
             </div>
 
             <div className="flex aspect-square items-center justify-center bg-[#e8eeea]">
-              <Layout
-                size={38}
-                strokeWidth={1.2}
-                className="text-[#176c4b]"
-              />
+              <Layout size={38} strokeWidth={1.2} className="text-[#176c4b]" />
             </div>
           </div>
 
@@ -253,9 +245,7 @@ const ServiceVisual = ({ type, reducedMotion }) => {
                   </div>
 
                   <div className="flex-1">
-                    <p className="text-[11px] font-semibold">
-                      {item.title}
-                    </p>
+                    <p className="text-[11px] font-semibold">{item.title}</p>
                     <p className="mt-0.5 text-[9px] text-black/40">
                       {item.detail}
                     </p>
@@ -367,8 +357,7 @@ const ServicesList = () => {
   const [activeService, setActiveService] = useState(0);
   const reducedMotion = useReducedMotion();
 
-  const active =
-    activeService >= 0 ? services[activeService] : null;
+  const active = activeService >= 0 ? services[activeService] : null;
 
   const revealTransition = {
     duration: reducedMotion ? 0 : 0.8,
@@ -378,29 +367,42 @@ const ServicesList = () => {
   return (
     <section
       id="services-list"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-[#176c4b] px-5 py-28 text-white sm:px-10 sm:py-32"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#176c4b] dark:bg-transparent px-5 py-28 text-white sm:px-10 sm:py-32"
     >
       {/* Top white-to-green blend */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white via-white/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white via-white/40 to-transparent dark:hidden"
       />
 
       {/* Bottom green-to-white blend */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/40 to-transparent dark:hidden"
       />
 
-      {/* Subtle background rings */}
+      {/* Background Decorative Rings */}
+
+      {/* Left Side Rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-40 h-80 w-80 rounded-full border border-white/[0.07]"
+        className="pointer-events-none absolute -left-32 top-32 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 top-52 h-56 w-56 rounded-full border border-white/[0.07]"
+        className="pointer-events-none absolute -left-20 top-44 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      {/* Right Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-32 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -419,14 +421,12 @@ const ServicesList = () => {
 
           <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
             The right solution
-            <span className="block text-white/55">
-              for your next idea.
-            </span>
+            <span className="block text-white/55">for your next idea.</span>
           </h2>
 
           <p className="mt-6 max-w-lg text-sm leading-7 text-white/75 sm:text-base">
-            Explore the services I offer to turn your ideas into
-            functional, engaging and reliable digital experiences.
+            Explore the services I offer to turn your ideas into functional,
+            engaging and reliable digital experiences.
           </p>
         </motion.div>
 
@@ -441,11 +441,7 @@ const ServicesList = () => {
               return (
                 <motion.div
                   key={service.title}
-                  initial={
-                    reducedMotion
-                      ? false
-                      : { opacity: 0, x: -35 }
-                  }
+                  initial={reducedMotion ? false : { opacity: 0, x: -35 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={scrollViewport}
                   transition={{
@@ -454,16 +450,12 @@ const ServicesList = () => {
                     ease,
                   }}
                   className={`flex flex-1 flex-col justify-center border-b transition-colors duration-300 ${
-                    isActive
-                      ? "border-white"
-                      : "border-white/20"
+                    isActive ? "border-white" : "border-white/20"
                   }`}
                 >
                   <button
                     type="button"
-                    onClick={() =>
-                      setActiveService(isActive ? -1 : index)
-                    }
+                    onClick={() => setActiveService(isActive ? -1 : index)}
                     aria-expanded={isActive}
                     aria-controls={`service-mobile-${index}`}
                     className="group flex w-full items-center gap-4 py-5 text-left sm:py-6"
@@ -515,9 +507,7 @@ const ServicesList = () => {
                       <motion.div
                         id={`service-mobile-${index}`}
                         initial={
-                          reducedMotion
-                            ? false
-                            : { height: 0, opacity: 0 }
+                          reducedMotion ? false : { height: 0, opacity: 0 }
                         }
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -573,11 +563,7 @@ const ServicesList = () => {
 
           {/* Right desktop detail panel */}
           <motion.div
-            initial={
-              reducedMotion
-                ? false
-                : { opacity: 0, y: 45, scale: 0.97 }
-            }
+            initial={reducedMotion ? false : { opacity: 0, y: 45, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={scrollViewport}
             transition={{
@@ -595,9 +581,7 @@ const ServicesList = () => {
                 </span>
 
                 <span className="text-[10px] text-black/35">
-                  {active
-                    ? `0${activeService + 1} / 05`
-                    : "SELECT SERVICE"}
+                  {active ? `0${activeService + 1} / 05` : "SELECT SERVICE"}
                 </span>
               </div>
 
@@ -607,17 +591,9 @@ const ServicesList = () => {
                   {active && (
                     <motion.div
                       key={activeService}
-                      initial={
-                        reducedMotion
-                          ? false
-                          : { opacity: 0, y: 18 }
-                      }
+                      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={
-                        reducedMotion
-                          ? {}
-                          : { opacity: 0, y: -12 }
-                      }
+                      exit={reducedMotion ? {} : { opacity: 0, y: -12 }}
                       transition={{
                         duration: reducedMotion ? 0 : 0.4,
                         ease,
@@ -656,9 +632,7 @@ const ServicesList = () => {
                             <motion.div
                               key={feature}
                               initial={
-                                reducedMotion
-                                  ? false
-                                  : { opacity: 0, x: -8 }
+                                reducedMotion ? false : { opacity: 0, x: -8 }
                               }
                               animate={{ opacity: 1, x: 0 }}
                               transition={{
@@ -700,7 +674,6 @@ const ServicesList = () => {
                           className="group flex w-fit items-center gap-2 bg-[#176c4b] px-5 py-3 text-[10px] font-semibold text-white transition-colors duration-300 hover:bg-[#10543a]"
                         >
                           Discuss this service
-
                           <ArrowUpRight
                             size={14}
                             className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -731,11 +704,7 @@ const ServicesList = () => {
 
         {/* Bottom CTA */}
         <motion.div
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 35 }
-          }
+          initial={reducedMotion ? false : { opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={scrollViewport}
           transition={revealTransition}
@@ -750,7 +719,6 @@ const ServicesList = () => {
             className="group flex w-fit items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-white/70"
           >
             Let's discuss your project
-
             <ArrowUpRight
               size={16}
               className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"

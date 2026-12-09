@@ -63,7 +63,7 @@ const Navbar = () => {
               fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
             }}
           >
-            RAHUL YADAV
+            Rahul Yadav
             
           </a>
         </div>

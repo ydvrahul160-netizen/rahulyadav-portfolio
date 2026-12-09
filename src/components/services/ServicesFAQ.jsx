@@ -34,9 +34,22 @@ const ServicesFAQ = () => {
   const [activeIndex, setActiveIndex] = useState(null);
 
   return (
-    <section className="px-5 py-14 sm:px-10 sm:py-16">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <section className="relative px-5 py-14 sm:px-10 sm:py-16">
+      {/* Background Decorative Rings */}
 
+      
+
+      {/* Right Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-32 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         {/* Heading */}
         <div>
           <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-500">
@@ -45,9 +58,7 @@ const ServicesFAQ = () => {
 
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.05em] sm:text-4xl">
             Questions?
-            <span className="block text-[var(--text)]/40">
-              Answered.
-            </span>
+            <span className="block text-[var(--text)]/40">Answered.</span>
           </h2>
 
           <p className="mt-4 max-w-xs text-sm leading-6 text-[var(--text)]/50">
@@ -67,9 +78,7 @@ const ServicesFAQ = () => {
               >
                 <button
                   type="button"
-                  onClick={() =>
-                    setActiveIndex(isOpen ? null : index)
-                  }
+                  onClick={() => setActiveIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-5 py-5 text-left"
                 >

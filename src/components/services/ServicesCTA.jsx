@@ -4,7 +4,10 @@ import { Link } from "react-router-dom";
 
 const ServicesCTA = () => {
   return (
-    <section className="px-5 py-12 sm:px-10 sm:py-16">
+    <section className="relative px-5 py-12 sm:px-10 sm:py-16">
+     
+
+      
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -21,14 +24,12 @@ const ServicesCTA = () => {
 
             <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
               Your next idea
-              <span className="block text-white/35">
-                starts here.
-              </span>
+              <span className="block text-white/35">starts here.</span>
             </h2>
 
             <p className="mt-5 max-w-md text-sm leading-6 text-white/45">
-              Every great project starts with a conversation.
-              Tell me what you're thinking, and let's make it happen.
+              Every great project starts with a conversation. Tell me what
+              you're thinking, and let's make it happen.
             </p>
           </div>
 
@@ -38,7 +39,6 @@ const ServicesCTA = () => {
               className="group inline-flex items-center gap-8 rounded-full bg-white px-6 py-4 text-xs font-semibold text-black transition-all duration-300 hover:bg-emerald-400"
             >
               Let's Talk
-
               <ArrowUpRight
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"

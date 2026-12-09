@@ -205,13 +205,31 @@ const Contact = () => {
       id="contact"
       className="relative isolate overflow-hidden bg-[var(--bg)] px-4 py-20 text-[var(--text)] transition-colors duration-300 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
     >
-      {/* Background Decoration */}
-      <div className="pointer-events-none absolute -right-32 top-20 -z-10 h-72 w-72 rounded-full bg-emerald-600/10 blur-[100px] sm:h-96 sm:w-96" />
+      {/* Background Decorative Rings */}
 
-      <div className="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-72 w-72 rounded-full bg-emerald-700/10 blur-[100px] sm:h-96 sm:w-96" />
+      {/* Left Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-32 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-44 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      {/* Right Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-32 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
 
       <div className="mx-auto w-full max-w-6xl min-w-0">
-
         {/* Section Heading */}
         <m.div
           initial={{ opacity: 0, y: 25 }}
@@ -226,7 +244,6 @@ const Contact = () => {
         </m.div>
 
         <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)] lg:gap-10 xl:gap-16">
-
           {/* Contact Form */}
           <m.div
             initial={{ opacity: 0, y: 30 }}
@@ -252,7 +269,6 @@ const Contact = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="min-w-0 space-y-6">
-
               {/* Name and Email */}
               <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="min-w-0">
@@ -273,9 +289,7 @@ const Contact = () => {
                   />
 
                   {errors.name && (
-                    <p className="mt-2 text-xs text-red-500">
-                      {errors.name}
-                    </p>
+                    <p className="mt-2 text-xs text-red-500">{errors.name}</p>
                   )}
                 </div>
 
@@ -297,9 +311,7 @@ const Contact = () => {
                   />
 
                   {errors.email && (
-                    <p className="mt-2 text-xs text-red-500">
-                      {errors.email}
-                    </p>
+                    <p className="mt-2 text-xs text-red-500">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -423,9 +435,7 @@ const Contact = () => {
                 />
 
                 {errors.message && (
-                  <p className="mt-2 text-xs text-red-500">
-                    {errors.message}
-                  </p>
+                  <p className="mt-2 text-xs text-red-500">{errors.message}</p>
                 )}
               </div>
 
@@ -503,7 +513,6 @@ const Contact = () => {
 
             {/* Contact Details */}
             <div className="min-w-0 border-y border-[var(--text)]/15">
-
               {/* Email */}
               <a
                 href="mailto:rahulyadav40777@gmail.com"
@@ -530,10 +539,7 @@ const Contact = () => {
               </a>
 
               {/* Phone */}
-              <a
-                href="tel:+917080137287"
-                className={detailLinkClass}
-              >
+              <a href="tel:+917080137287" className={detailLinkClass}>
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--text)]/15 transition group-hover:border-emerald-600 group-hover:text-emerald-600">
                   <Phone size={19} />
                 </div>
@@ -543,9 +549,7 @@ const Contact = () => {
                     Phone / WhatsApp
                   </p>
 
-                  <p className="text-sm font-medium">
-                    +91 7080137287
-                  </p>
+                  <p className="text-sm font-medium">+91 7080137287</p>
                 </div>
 
                 <ArrowUpRight

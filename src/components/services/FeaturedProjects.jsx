@@ -74,7 +74,22 @@ const FeaturedProjects = () => {
   };
 
   return (
-    <section className="overflow-hidden px-5 py-14 sm:px-10 sm:py-16">
+    <section className="relative overflow-hidden px-5 py-14 sm:px-10 sm:py-16">
+      {/* Subtle background rings */}
+      {/* Background Decorative Rings */}
+
+      {/* Left Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-32 h-80 w-80 rounded-full border border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-44 h-56 w-56 rounded-full border border-white/[0.08]"
+      />
+
+      
       <div className="mx-auto max-w-6xl">
         {/* Heading */}
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

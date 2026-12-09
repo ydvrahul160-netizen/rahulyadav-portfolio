@@ -77,10 +77,22 @@ const ServicesFooter = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-gray-100 text-gray-800 transition-colors duration-300 dark:bg-[#080808] dark:text-gray-300">
+    <footer className="relative overflow-hidden bg-gray-100 text-gray-800 transition-colors duration-300 dark:bg-transparent dark:text-gray-300">
+      {/* Background Decorative Rings */}
+
+      {/* Left Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-32 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-44 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-16 lg:px-5">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-
           {/* Brand Section */}
           <div className="sm:col-span-2 lg:col-span-4">
             <Link
@@ -174,14 +186,10 @@ const ServicesFooter = () => {
                   aria-label={social.name}
                   title={social.name}
                   target={
-                    social.href.startsWith("mailto:")
-                      ? undefined
-                      : "_blank"
+                    social.href.startsWith("mailto:") ? undefined : "_blank"
                   }
                   rel={
-                    social.href.startsWith("mailto:")
-                      ? undefined
-                      : "noreferrer"
+                    social.href.startsWith("mailto:") ? undefined : "noreferrer"
                   }
                   className={`flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-1 ${
                     isDark
@@ -221,7 +229,9 @@ const ServicesFooter = () => {
               Privacy Policy
             </Link>
 
-            <p className="opacity-65 transition-colors hover:text-emerald-500 hover:opacity-100">India</p>
+            <p className="opacity-65 transition-colors hover:text-emerald-500 hover:opacity-100">
+              India
+            </p>
           </div>
         </div>
       </div>

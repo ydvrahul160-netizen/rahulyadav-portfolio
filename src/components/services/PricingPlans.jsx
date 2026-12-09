@@ -1,10 +1,5 @@
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useSpring,
-} from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import {
   Check,
   ArrowUpRight,
@@ -76,11 +71,7 @@ const PlanCard = ({ plan, index, onSelect }) => {
     offset: ["start end", "start start"],
   });
 
-  const scaleValue = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, 0.96]
-  );
+  const scaleValue = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   const scale = useSpring(scaleValue, {
     stiffness: 100,
@@ -178,18 +169,14 @@ const PlanCard = ({ plan, index, onSelect }) => {
 
         <div className="flex flex-col gap-5 border-t border-white/10 pt-5 md:border-l md:border-t-0 md:pl-7 md:pt-0">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-white/40">
-              Delivery Time
-            </span>
+            <span className="text-xs text-white/40">Delivery Time</span>
             <span className="text-xs font-medium text-white/85">
               {plan.timeline}
             </span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-xs text-white/40">
-              Revisions
-            </span>
+            <span className="text-xs text-white/40">Revisions</span>
             <span className="text-xs font-medium text-white/85">
               {plan.revisions}
             </span>
@@ -236,8 +223,30 @@ const PricingPlans = () => {
       id="pricing"
       className="relative scroll-mt-24 bg-[var(--bg)] px-5 py-16 text-[var(--text)] transition-colors duration-300 sm:px-10 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      {/* Background Decorative Rings */}
 
+      {/* Left Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-32 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-44 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      {/* Right Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-32 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+      <div className="mx-auto max-w-6xl">
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -254,16 +263,13 @@ const PricingPlans = () => {
 
             <h2 className="text-3xl font-semibold tracking-[-0.05em] sm:text-4xl lg:text-5xl">
               Transparent pricing.
-
-              <span className="mt-1 block opacity-40">
-                No surprises.
-              </span>
+              <span className="mt-1 block opacity-40">No surprises.</span>
             </h2>
           </div>
 
           <p className="max-w-sm text-sm leading-7 opacity-55">
-            Choose a package that fits your project. Every solution is
-            tailored to your requirements.
+            Choose a package that fits your project. Every solution is tailored
+            to your requirements.
           </p>
         </motion.div>
 
@@ -303,7 +309,6 @@ const PricingPlans = () => {
             className="group inline-flex w-fit shrink-0 items-center gap-2 bg-[#171717] px-5 py-3.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
           >
             Get a Custom Quote
-
             <ArrowUpRight
               size={15}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

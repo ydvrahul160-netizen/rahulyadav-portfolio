@@ -1,11 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowDownRight,
-  Code2,
-  Globe2,
-  ShoppingBag,
-  Zap,
-} from "lucide-react";
+import { ArrowDownRight, Code2, Globe2, ShoppingBag, Zap } from "lucide-react";
 
 const highlights = [
   { value: "01", label: "Frontend Experiences", icon: Code2 },
@@ -30,10 +24,32 @@ const ServicesHero = () => {
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--bg)] px-5 pb-8 pt-28 text-[var(--text)] transition-colors duration-300 sm:px-10 sm:pt-32 lg:px-16">
+      {/* Background Decorative Rings */}
+
+      {/* Left Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-32 top-32 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-20 top-44 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      {/* Right Side Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 bottom-20 h-80 w-80 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-32 h-56 w-56 rounded-full border border-black/[0.07] dark:border-white/[0.08]"
+      />
 
       {/* Main Composition */}
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center py-10">
-
         {/* Intro */}
         <motion.p
           {...reveal()}
@@ -60,9 +76,7 @@ const ServicesHero = () => {
           <h1 className="text-center text-[clamp(2.8rem,9.5vw,9rem)] font-black uppercase leading-[0.9] tracking-[-0.075em] text-[var(--text)]">
             <span className="block">Digital</span>
 
-            <span className="block opacity-55">
-              Experiences
-            </span>
+            <span className="block opacity-55">Experiences</span>
           </h1>
         </motion.div>
 
@@ -76,7 +90,6 @@ const ServicesHero = () => {
             className="group inline-flex items-center gap-3 bg-[#20c879] px-7 py-3.5 text-[10px] font-bold uppercase tracking-[0.17em] text-black transition-colors duration-200 hover:bg-[#17b96d] sm:px-8 sm:py-4 sm:text-xs"
           >
             Discover What I Do
-
             <ArrowDownRight
               size={16}
               className="transition-transform duration-200 group-hover:translate-x-1 group-hover:translate-y-1"
