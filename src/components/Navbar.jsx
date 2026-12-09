@@ -53,7 +53,7 @@ const Navbar = () => {
 }, []);
 
   return (
-    <nav className="fixed w-full z-50 py-8 flex justify-center px-3 sm:px-6 pt-3 sm:pt-6">
+    <nav className="fixed w-full z-50 py-8 flex justify-center px-4 sm:px-6 pt-3 sm:pt-6">
       <div className="w-full max-w-[1800px] rounded-2xl px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center relative dark:shadow-white/5">
         <div>
           <a
@@ -63,15 +63,8 @@ const Navbar = () => {
               fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
             }}
           >
-            Rahul
-            <span
-              className="text-yellow-400"
-              style={{
-                fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
-              }}
-            >
-              Yadav
-            </span>
+            RAHUL YADAV
+            
           </a>
         </div>
 
@@ -81,7 +74,7 @@ const Navbar = () => {
             href="#home"
             className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400   transition duration-300 group"
           >
-            Home
+            HOME
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
 
@@ -89,7 +82,7 @@ const Navbar = () => {
             href="#about"
             className="theme-heading  relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
-            About
+            ABOUT
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
 
@@ -97,7 +90,7 @@ const Navbar = () => {
             href="#skills"
             className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
-            Skills
+            SKILLS
             <span className=" absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
 
@@ -105,7 +98,7 @@ const Navbar = () => {
             href="#projects"
             className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
-            Projects
+            PROJECTS
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
 
@@ -113,16 +106,16 @@ const Navbar = () => {
             href="#work"
             className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
-            Experience
+            EXERIENCE
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
 
           {/* services btn */}
           <Link
             to="/services"
-            className="relative font-sm text-xl text-blue hover:text-yellow-400 transition duration-300 group"
+            className="relative font-bold text-medium text-blue hover:text-yellow-400 transition duration-300 group"
           >
-            Services
+            SERVICES
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </Link>
 
@@ -130,7 +123,7 @@ const Navbar = () => {
             href="#contact"
             className=" theme-heading relative font-bold text-medium text-gray-300 hover:text-yellow-400 transition duration-300 group"
           >
-            Contact
+            CONTACT
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
           </a>
         </div>

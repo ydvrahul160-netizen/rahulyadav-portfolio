@@ -90,9 +90,10 @@ const Contact = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* heading */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
+
+        <div className="mb-12 flex flex-col justify-between gap-4  sm:flex-row sm:items-end sm:gap-8 ">
           <div>
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
               Get In Touch
             </p>
 
@@ -107,9 +108,10 @@ const Contact = () => {
             hear from you.
           </p>
         </div>
+        <div className="border-t border-gray-300 px-3 pb-6 pt-3 dark:border-white/10 sm:px-7 sm:pb-7"></div>
 
-         {/* main */}
-      <div className="relative mx-auto grid w-full grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
+        {/* main */}
+        <div className="relative pt-20 mx-auto grid w-full grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
           {/* CONTACT FORM */}
           <div className="theme-bg3 glass relative h-full rounded-3xl border border-[#E5E7EB] p-6 dark:border-gray-950 dark:bg-black/25">
             {/* monkey webp */}

@@ -10,26 +10,28 @@ const Work = () => {
     >
       <div className="max-w-6xl mx-auto">
         {/* Heading */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
-  <div>
-    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
-      My Journey
-    </p>
 
-    <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
-      Work & Learning Experience
-      <span className="text-yellow-500">.</span>
-    </h2>
-  </div>
+        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8 ">
+          <div>
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+              My Journey
+            </p>
 
-  <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
-    My learning journey, practical projects, training and experiences
-    that have shaped my development skills.
-  </p>
-</div>
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+              Work & Learning Experience
+              <span className="text-yellow-500">.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+            My learning journey, practical projects, training and experiences
+            that have shaped my development skills.
+          </p>
+        </div>
+        <div className="border-t border-gray-300 px-3 pb-6 pt-3 dark:border-white/10 sm:px-7 sm:pb-7"></div>
 
         {/* Timeline */}
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-6xl mx-auto">
           {/* Curved dotted line - desktop */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none hidden sm:block"

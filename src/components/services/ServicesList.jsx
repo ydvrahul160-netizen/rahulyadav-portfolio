@@ -115,9 +115,7 @@ const PreviewFrame = ({ children }) => (
   </div>
 );
 
-/* ----------------------------------
-   Service visual previews
----------------------------------- */
+/* ----------------   Service visual previews------------------*/
 
 const ServiceVisual = ({ type, reducedMotion }) => {
   const reveal = reducedMotion
@@ -363,9 +361,7 @@ const ServiceVisual = ({ type, reducedMotion }) => {
   );
 };
 
-/* ----------------------------------
-   Main component
----------------------------------- */
+/* ---------------------------------- Main component -------------------------------- */
 
 const ServicesList = () => {
   const [activeService, setActiveService] = useState(0);

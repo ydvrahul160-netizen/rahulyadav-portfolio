@@ -11,12 +11,10 @@ const Projects = () => {
       className="overflow-hidden bg-gray-100 px-3 py-16 text-gray-900 dark:bg-[#080808] dark:text-white sm:px-5 sm:py-24 lg:px-8"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-
         {/* Section Header */}
-        <div className="mb-10 flex flex-col justify-between gap-4 sm:mb-12 sm:flex-row sm:items-end sm:gap-8">
-
+        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8 ">
           <div>
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
               My Work
             </p>
 
@@ -30,13 +28,11 @@ const Projects = () => {
             A collection of digital experiences built with modern technologies,
             thoughtful design and practical functionality.
           </p>
-
         </div>
+        <div className="border-t border-gray-300 px-3 pb-6 pt-3 dark:border-white/10 sm:px-7 sm:pb-7"></div>
 
         {/* Projects Horizontal Layout */}
-        <div
-          className="projects-track flex items-stretch gap-5 overflow-x-auto scroll-smooth pb-5 snap-x snap-mandatory sm:gap-6"
-        >
+        <div className="projects-track flex items-stretch gap-5 overflow-x-auto scroll-smooth pb-5 snap-x snap-mandatory sm:gap-6">
           {projects.map((project, index) => (
             <div
               key={project.id || index}
@@ -57,7 +53,6 @@ const Projects = () => {
             <FaArrowRight className="text-xs" />
           </Link>
         </div>
-
       </div>
     </section>
   );

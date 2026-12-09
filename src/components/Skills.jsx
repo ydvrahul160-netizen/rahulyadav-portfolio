@@ -9,26 +9,28 @@ const Skills = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* section heading */}
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
-  <div>
-    <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
-      My Expertise
-    </p>
 
-    <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
-      Technologies I work with
-      <span className="text-yellow-500">.</span>
-    </h2>
-  </div>
+        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8 ">
+          <div>
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+              My Expertise
+            </p>
 
-  <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
-    Tools and technologies I use to build responsive, functional and
-    user-focused web applications.
-  </p>
-</div>
+            <h2 className="text-3xl font-semibold tracking-[-0.05em] text-gray-900 dark:text-white sm:text-4xl">
+              Technologies I work with
+              <span className="text-yellow-500">.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-sm leading-6 text-gray-500 dark:text-gray-400 sm:pb-1">
+            Tools and technologies I use to build responsive, functional and
+            user-focused web applications.
+          </p>
+        </div>
+        <div className="border-t border-gray-300 px-3 pb-6 pt-3 dark:border-white/10 sm:px-7 sm:pb-7"></div>
 
         {/* skills cards */}
-        <div className="max-w-5xl mx-auto space-y-16 sm:space-y-20">
+        <div className="max-w-7xl mx-auto space-y-15 sm:space-y-20">
           {skills.map((skill, index) => (
             <m.div
               key={skill.title}

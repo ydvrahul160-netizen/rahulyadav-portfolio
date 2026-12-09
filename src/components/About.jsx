@@ -11,12 +11,12 @@ const About = () => {
       id="about"
       className=" bg-gray-100 dark:bg-[#080808] text-gray-900 dark:text-white px-3 sm:px-5 lg:px-8 py-16 sm:py-24 overflow-hidden"
     >
-      <div className=" max-w-7xl mx-auto px-6 lg:px-10">
+      <div className=" max-w-7xl mx-auto  lg:px-10">
         {/****************************** HEADING **********************************/}
 
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8">
+        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-8 ">
           <div>
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-500">
               About Me
             </p>
 
@@ -31,9 +31,10 @@ const About = () => {
             and building meaningful digital experiences.
           </p>
         </div>
+        <div className="border-t border-gray-300 px-3 pb-6 pt-3 dark:border-white/10 sm:px-7 sm:pb-7"></div>
 
         {/******************************** IMAGE + MY JOURNEY  **************************/}
-        <div className="flex w-full flex-col items-center gap-6 md:flex-row md:items-stretch lg:gap-8">
+        <div className="flex w-full flex-col items-center gap-6 md:flex-row md:items-stretch lg:gap-8 ">
           {/* IMAGE */}
           {/* RIGHT CONTENT: PROFILE */}
           <m.div
@@ -99,12 +100,9 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: "easeInOut" }}
             viewport={{ once: false, amount: 0.2 }}
-            className="w-full lg:w-3/5 xl:w-2/3"
+            className="w-full lg:w-6xl xl:w-2/3"
           >
             <div className=" rounded-2xl p-4 md:p-6 max-w-3xl mx-auto text-center md:text-left">
-              <h2 className="theme-heading text-3xl font-semibold mb-4">
-                My Journey
-              </h2>
               <p className="theme-muted text-gray-300 leading-7 max-w-xl">
                 I'm Rahul Yadav, a BCA student and aspiring MERN Stack Developer
                 passionate about building modern and user-friendly web
@@ -112,7 +110,7 @@ const About = () => {
                 and gradually expanded to React.js, Node.js, Express.js, and
                 MongoDB.
               </p>
-              <p className="theme-muted text-gray-300 mb-8">
+              <p className="theme-muted text-gray-300 mb-15">
                 technologies. I enjoy creating responsive interfaces, solving
                 programming challenges, and exploring new technologies to
                 improve my skills. Currently, I am focused on building
@@ -121,14 +119,14 @@ const About = () => {
               </p>
 
               {/* CARDS */}
-              <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto ">
                 {aboutInfo.map((data, index) => (
                   <m.div
                     key={index}
                     transition={{ duration: 0.6 + index * 0.2 }}
                     whileHover={{ rotate: 0, scale: 1.02 }}
                     className={`
-                      relative theme-bg3 rounded-3xl border border-[#E5E7EB] dark:border-gray-950 dark:bg-black/25 p-6 hover:-translate-y-3 hover:shadow-[0_0_30px_rgba(59,130,246,.2)] transition-all duration-300 cursor-pointer group
+                      relative  theme-bg3 rounded-3xl border border-[#E5E7EB] dark:border-gray-950 dark:bg-black/25 p-5 hover:-translate-y-3 hover:shadow-[0_0_30px_rgba(59,130,246,.2)] transition-all duration-300 cursor-pointer group
                       ${index === 0 ? "rotate-[-4deg] md:-mt-6 shadow-xl" : ""}
                       ${index === 1 ? "rotate-[3deg] md:-mt-6 shadow-xl" : ""}
                       ${index === 2 ? "rotate-[-3deg] md:-mt-6 shadow-xl" : ""}

@@ -13,7 +13,7 @@ const Hero = () => {
       {/* MAIN EDITORIAL CARD */}
       {/* <div className=" min-h-[calc(100vh-24px)] sm:min-h-[calc(100vh-40px)] overflow-hidden rounded-[28px] sm:rounded-[40px] border border-white/10 bg-white dark:bg-black shadow-2xl"> */}
         {/* Background glow */}
-        <div className="absolute -top-40 left-1/3 w-[500px] h-[500px] rounded-full bg-black/50 blur-[140px]" />
+        <div className="absolute -top-40 left-1/3 w-[500px] h-[500px] m:w-[250px] rounded-full bg-black/50 blur-[140px]" />
 
         <div className="absolute -bottom-40 right-0 w-[450px] h-[450px] rounded-full bg-black/20 blur-[140px]" />
 
@@ -23,7 +23,7 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
-            className="absolute whitespace-nowrap text-[15vw] sm:text-[15vw] lg:text-[15vw] font-black tracking-[-0.08em] text-black/[0.08] dark:text-white/[0.12] uppercase"
+            className="absolute whitespace-nowrap text-[15vw] sm:text-[15vw] lg:text-[15vw] font-black tracking-[-0.08em] text-black/[0.9] dark:text-white/[0.12] uppercase"
           >
             DEVELOPER
           </m.h1>
@@ -73,7 +73,7 @@ const Hero = () => {
           className=" absolute z-20 left-6 sm:left-12 lg:left-16 top-[38%] lg:top-[40%]"
         >
           <div
-            className="text-black/70 dark:text-gray-400 text-[45px] sm:text-[70px] lg:text-[100px] leading-none font-semibold  tracking-[-0.05em] "
+            className="text-gray-500 dark:text-gray-400 text-[45px] sm:text-[70px] lg:text-[100px] leading-none font-semibold  tracking-[-0.05em] "
             style={{
               fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
             }}
@@ -89,7 +89,7 @@ const Hero = () => {
           className=" absolute z-20 right-4 sm:right-10 lg:right-14 top-[48%] lg:top-[44%] "
         >
           <div
-            className=" text-black/70 dark:text-gray-400 text-[40px] sm:text-[65px] lg:text-[95px] leading-none font-semibold  tracking-[-0.05em]"
+            className=" text-gray-500 dark:text-gray-400 text-[40px] sm:text-[65px] lg:text-[95px] leading-none font-semibold  tracking-[-0.05em]"
             style={{
               fontFamily: "'Brush Script MT', 'Segoe Script', cursive",
             }}
