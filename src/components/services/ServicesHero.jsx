@@ -64,7 +64,7 @@ const ServicesHero = () => {
           className="absolute left-1/2 top-1/2 z-0 h-[230px] w-[145px] -translate-x-1/2 -translate-y-1/2 sm:h-[310px] sm:w-[200px] lg:h-[360px] lg:w-[235px]"
         >
           <p className="mt-3 text-center text-[8px] font-medium uppercase tracking-[0.2em] text-[var(--text)] opacity-50">
-            Designed to perform · RY
+            Designed to perform
           </p>
         </motion.div>
 

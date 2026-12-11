@@ -147,7 +147,7 @@ const FeaturedProjects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="group flex w-[85%] shrink-0 snap-start flex-col overflow-hidden bg-[#080808] text-white transition-transform duration-300 hover:-translate-y-1 sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]"
+              className="group rounded-2xl flex w-[85%] shrink-0 snap-start flex-col overflow-hidden bg-[#080808] text-white transition-transform duration-300 hover:-translate-y-1 sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]"
             >
               {/* Screenshot Area */}
               <div className="relative m-3 mb-0 flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#141414]">

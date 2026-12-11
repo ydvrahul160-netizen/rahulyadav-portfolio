@@ -187,7 +187,7 @@ const Contact = () => {
     "min-w-0 border border-[var(--text)]/10 bg-[var(--bg)] text-[var(--text)] transition-colors duration-300";
 
   const inputClass =
-    "w-full min-w-0 border border-[var(--text)]/15 bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20";
+    "w-full min-w-0 border bg-gray-50 dark:bg-black border-[var(--text)]/15 bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--text)]/40 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600/20";
 
   const labelClass =
     "mb-2 flex items-center gap-2 text-xs font-medium text-[var(--text)]/75";
@@ -250,7 +250,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
-            className={`${cardClass} rounded-sm p-5 shadow-[0_15px_60px_rgba(0,0,0,0.05)] sm:p-8 lg:p-9`}
+            className={`${cardClass} rounded-2xl bg-gray-100 dark:bg-black/50 p-5 shadow-[0_15px_60px_rgba(0,0,0,0.05)] sm:p-8 lg:p-9`}
           >
             <div className="mb-8 flex min-w-0 items-start justify-between gap-4">
               <div className="min-w-0">
@@ -371,7 +371,7 @@ const Contact = () => {
               )}
 
               {/* Budget and Timeline */}
-              <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid min-w-0  grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label htmlFor="budget" className={labelClass}>
                     <Wallet className={iconClass} />
@@ -463,7 +463,7 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex min-w-0 items-center justify-center gap-3 bg-[var(--text)] px-4 py-4 text-sm font-medium text-[var(--bg)] transition-colors hover:bg-emerald-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex min-w-0 items-center justify-center gap-3 px-4 py-4 text-sm font-medium transition-colors bg-emerald-700 text-white hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send size={16} />
                   {loading ? "Sending..." : "Send Enquiry"}
@@ -472,7 +472,7 @@ const Contact = () => {
                 <button
                   type="button"
                   onClick={handleWhatsApp}
-                  className="flex min-w-0 items-center justify-center gap-3 border border-[var(--text)]/20 px-4 py-4 text-sm font-medium transition hover:border-emerald-600 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                  className="flex min-w-0 items-center bg-black/20 justify-center gap-3 border border-[var(--text)]/20 px-4 py-4 text-sm font-medium transition hover:border-emerald-600 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                 >
                   <MessageCircle size={17} />
                   WhatsApp Me
@@ -493,7 +493,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className={`${cardClass} flex min-w-0 flex-col rounded-sm p-5 sm:p-8`}
+            className={`${cardClass} rounded-2xl bg-gray-100 dark:bg-black/50 flex min-w-0 flex-col p-5 sm:p-8`}
           >
             {/* Heading */}
             <div className="mb-8">

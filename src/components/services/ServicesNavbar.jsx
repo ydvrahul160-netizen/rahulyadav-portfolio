@@ -51,10 +51,7 @@ const Navbar = () => {
   // Close settings on outside click
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      if (
-        settingsRef.current &&
-        !settingsRef.current.contains(event.target)
-      ) {
+      if (settingsRef.current && !settingsRef.current.contains(event.target)) {
         setShowSettings(false);
       }
     };
@@ -76,11 +73,21 @@ const Navbar = () => {
   }, [showMenu]);
 
   // Navigation links
- const navigation = [
-  { name: "Home", href: "/", icon: FaHouse, route: true },
-  { name: "Pricing", href: "/services#pricing", icon: FaBriefcase, route: true },
-  { name: "Services", href: "/services#services-list", icon: FaBriefcase, route: true },
-];
+  const navigation = [
+    { name: "HOME", href: "/", icon: FaHouse, route: true },
+    {
+      name: "PRICING",
+      href: "/services#pricing",
+      icon: FaBriefcase,
+      route: true,
+    },
+    {
+      name: "SERVICES",
+      href: "/services#services-list",
+      icon: FaBriefcase,
+      route: true,
+    },
+  ];
 
   // Desktop navigation style
   const navClass = `relative text-[13px] font-bold transition-colors duration-300 group ${
@@ -106,15 +113,11 @@ const Navbar = () => {
 
   return (
     <nav className="fixed left-0 top-0 z-50 w-full px-3 pt-3 sm:px-6 sm:pt-4">
-      
-
       {/* ================= MAIN NAVBAR ================= */}
 
       <div
-        className={`relative mx-auto flex w-full max-w-[1400px] items-center justify-between border px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-colors duration-300 sm:px-7 sm:py-3.5 lg:px-9 ${
-          isDark
-            ? "border-white/10 bg-[#161b22]"
-            : "border-black/10 bg-white"
+        className={`relative rounded-xl mx-auto flex w-full max-w-[1400px] items-center justify-between border px-4 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-colors duration-300 sm:px-7 sm:py-3.5 lg:px-9 ${
+          isDark ? "border-white/10 bg-[#161b22]" : "border-black/10 bg-white"
         }`}
       >
         {/* Logo */}
@@ -135,7 +138,6 @@ const Navbar = () => {
         {/* ================= DESKTOP NAVIGATION ================= */}
 
         <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 xl:gap-9 lg:flex">
-
           {navigation.map((item) =>
             item.route ? (
               <Link
@@ -157,19 +159,17 @@ const Navbar = () => {
                 {item.name}
                 <span className={underlineClass} />
               </a>
-            )
+            ),
           )}
-
         </div>
 
         {/* ================= RIGHT ACTIONS ================= */}
 
         <div className="hidden items-center gap-3 lg:flex">
-
           {/* WhatsApp */}
 
           <a
-            href="https://wa.me/91XXXXXXXXXX"
+            href="https://wa.me/917080137287"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
@@ -190,7 +190,6 @@ const Navbar = () => {
             className="group inline-flex items-center gap-3 bg-[#20c879] px-5 py-3 text-[13px] font-bold text-black transition-colors hover:bg-[#17b96d]"
           >
             Let's Discuss
-
             <ArrowUpRight
               size={15}
               className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -200,13 +199,12 @@ const Navbar = () => {
           {/* Settings */}
 
           <div className="relative" ref={settingsRef}>
-
             <button
               type="button"
               onClick={() => setShowSettings((prev) => !prev)}
               aria-label="Settings"
               aria-expanded={showSettings}
-              className={`flex h-10 w-10 items-center justify-center border transition-all duration-300 ${
+              className={`flex h-8 w-8 items-center justify-center border transition-all duration-300 ${
                 showSettings
                   ? "rotate-45 border-[#20c879] bg-[#20c879] text-black"
                   : isDark
@@ -305,7 +303,6 @@ const Navbar = () => {
                 </m.div>
               )}
             </AnimatePresence>
-
           </div>
         </div>
 
@@ -317,17 +314,12 @@ const Navbar = () => {
           aria-label={showMenu ? "Close menu" : "Open menu"}
           aria-expanded={showMenu}
           aria-controls="portfolio-mobile-menu"
-          className={`flex h-10 w-10 items-center justify-center border transition-colors duration-300 lg:hidden ${
-            showMenu
-              ? "border-black bg-black text-white"
-              : isDark
-                ? "border-white/10 text-white hover:bg-white/10"
-                : "border-black/10 bg-white text-black hover:bg-black/5"
+          className={`flex h-10 w-10 items-center justify-center transition-colors duration-300 lg:hidden ${
+            isDark ? "text-white" : "text-black"
           }`}
         >
           {showMenu ? <FaXmark size={20} /> : <FaBars size={19} />}
         </button>
-
       </div>
 
       {/* ================= MOBILE BACKDROP ================= */}
@@ -363,7 +355,6 @@ const Navbar = () => {
             }`}
           >
             <div className="p-5 sm:p-7">
-
               {/* Mobile Header */}
 
               <div
@@ -528,8 +519,6 @@ const Navbar = () => {
                 />
               </a>
 
-              
-
               {/* Copyright */}
 
               <p
@@ -539,7 +528,6 @@ const Navbar = () => {
               >
                 © 2026 Rahul Yadav
               </p>
-
             </div>
           </m.div>
         )}
@@ -601,7 +589,6 @@ const Navbar = () => {
           </m.div>
         )}
       </AnimatePresence>
-
     </nav>
   );
 };

@@ -85,18 +85,19 @@ const PlanCard = ({ plan, index, onSelect }) => {
     <motion.article
       ref={cardRef}
       style={{
-        top: `calc(100px + ${index * 18}px)`,
+        top: `calc(100px + ${index}px)`,
+        "--mobile-sticky-top": `${12 + index * 12}px`,
         zIndex: index + 1,
         scale,
         transformOrigin: "top center",
       }}
-      className="sticky mb-6 border border-white/10 bg-[#101211] p-6 text-white shadow-[0_-5px_25px_rgba(0,0,0,0.08),0_15px_35px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0_18px_45px_rgba(0,0,0,0.2)] sm:p-8 lg:p-10"
+      className="pricing-plan-card sticky mb-10 border rounded-2xl border-white/10 bg-[#101211] p-5 text-white shadow-[0_-5px_25px_rgba(0,0,0,0.08),0_15px_35px_rgba(0,0,0,0.12)] transition-shadow duration-300 hover:shadow-[0_18px_45px_rgba(0,0,0,0.2)] sm:mb-12 sm:p-8 lg:p-10"
     >
       {/* Card Top */}
-      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+      <div className="flex flex-col justify-between gap-4 sm:gap-5 sm:flex-row sm:items-start">
         <div className="flex items-center gap-4">
           <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center ${
+            className={`flex h-8 w-8 sm:h-8 sm:w-8 shrink-0 items-center justify-center ${
               plan.popular
                 ? "bg-emerald-600 text-white"
                 : "bg-white/[0.07] text-white/75"
@@ -106,17 +107,10 @@ const PlanCard = ({ plan, index, onSelect }) => {
           </div>
 
           <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+            <div className="flex flex-wrap items-center gap-1">
+              <h3 className="text-xl font-semibold tracking-tight sm:text-xl">
                 {plan.name}
               </h3>
-
-              {plan.popular && (
-                <span className="inline-flex items-center gap-1.5 bg-emerald-500/10 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-emerald-400">
-                  <Sparkles size={11} />
-                  Popular Choice
-                </span>
-              )}
             </div>
 
             <p className="mt-1 text-xs text-white/45 sm:text-sm">
@@ -132,7 +126,7 @@ const PlanCard = ({ plan, index, onSelect }) => {
 
           <div className="mt-1 flex items-baseline gap-1 sm:justify-end">
             <span className="text-xl font-medium">₹</span>
-            <span className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            <span className="text-3xl font-semibold tracking-tight sm:text-5xl">
               {plan.price}
             </span>
             <span className="text-sm text-white/40">+</span>
@@ -141,7 +135,7 @@ const PlanCard = ({ plan, index, onSelect }) => {
       </div>
 
       {/* Divider */}
-      <div className="my-7 h-px bg-white/10" />
+      <div className="my-5 h-px bg-white/10 sm:my-7" />
 
       {/* Features and Details */}
       <div className="grid gap-8 md:grid-cols-[1fr_0.65fr] md:items-end">
@@ -150,7 +144,7 @@ const PlanCard = ({ plan, index, onSelect }) => {
             What's Included
           </p>
 
-          <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+          <ul className="grid gap-x-6 gap-y-3 sm:gap-y-4 sm:grid-cols-2">
             {plan.features.map((feature) => (
               <li
                 key={feature}
@@ -167,7 +161,7 @@ const PlanCard = ({ plan, index, onSelect }) => {
           </ul>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-white/10 pt-5 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+        <div className="flex flex-col gap-4 border-t border-white/10 pt-4 sm:gap-5 sm:pt-5 md:border-l md:border-t-0 md:pl-7 md:pt-0">
           <div className="flex items-center justify-between">
             <span className="text-xs text-white/40">Delivery Time</span>
             <span className="text-xs font-medium text-white/85">
@@ -185,7 +179,7 @@ const PlanCard = ({ plan, index, onSelect }) => {
           <button
             type="button"
             onClick={() => onSelect(plan.name)}
-            className={`group mt-1 flex w-full items-center justify-center gap-2 px-5 py-3.5 text-xs font-semibold transition-colors duration-300 ${
+            className={`group mt-1 flex w-full items-center justify-center gap-2 px-5 py-3 text-xs sm:py-3.5 font-semibold transition-colors duration-300 ${
               plan.popular
                 ? "bg-emerald-600 text-white hover:bg-emerald-500"
                 : "border border-white/20 text-white hover:border-emerald-500 hover:text-emerald-400"
@@ -199,11 +193,6 @@ const PlanCard = ({ plan, index, onSelect }) => {
           </button>
         </div>
       </div>
-
-      {/* Card Number */}
-      <span className="absolute bottom-5 right-6 text-[10px] tracking-widest text-white/20 sm:bottom-7 sm:right-8">
-        0{index + 1} / 03
-      </span>
     </motion.article>
   );
 };
@@ -221,7 +210,7 @@ const PricingPlans = () => {
   return (
     <section
       id="pricing"
-      className="relative scroll-mt-24 bg-[var(--bg)] px-5 py-16 text-[var(--text)] transition-colors duration-300 sm:px-10 sm:py-24"
+      className="relative scroll-mt-24  bg-[var(--bg)] px-5 py-16 text-[var(--text)] transition-colors duration-300 sm:px-10 sm:py-24"
     >
       {/* Background Decorative Rings */}
 
@@ -291,7 +280,7 @@ const PricingPlans = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-12 flex flex-col justify-between gap-5 border border-[var(--text)]/10 bg-[var(--text)]/[0.04] p-6 transition-colors duration-300 sm:flex-row sm:items-center sm:px-8"
+          className="mt-12 flex flex-col justify-between gap-5  bg-[var(--text)]/[0.04] p-6 transition-colors duration-300 sm:flex-row sm:items-center sm:px-8"
         >
           <div>
             <h3 className="text-base font-semibold">
