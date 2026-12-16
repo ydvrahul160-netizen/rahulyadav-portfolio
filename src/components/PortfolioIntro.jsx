@@ -3,104 +3,182 @@ import { m } from "motion/react";
 
 const name = "RAHUL YADAV";
 
-const particles = Array.from({ length: 15 }, (_, i) => ({
-  id: i,
-  x: Math.random() * 100,
-  y: Math.random() * 100,
-  size: Math.random() * 3 + 2,
-  duration: Math.random() * 4 + 4,
-  delay: Math.random() * 3,
-}));
-
 const PortfolioIntro = ({ onComplete }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       onComplete();
-    }, 3000);
+    }, 3200);
 
     return () => clearTimeout(timer);
   }, [onComplete]);
 
   return (
     <m.div
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-white dark:bg-[#070b14]"
+      className="
+        fixed inset-0 z-[9999]
+        flex items-center justify-center
+        overflow-hidden
+        bg-[#fafafa] dark:bg-[#080808]
+      "
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        scale: 1.08,
+        scale: 1.025,
+        filter: "blur(8px)",
       }}
       transition={{
-        duration: 0.8,
-        ease: [0.22, 1, 0.36, 1],
+        duration: 0.85,
+        ease: [0.76, 0, 0.24, 1],
       }}
     >
-      {/* Particles */}
-      <div className="absolute inset-0">
-        {particles.map((particle) => (
-          <m.span
-            key={particle.id}
-            className="absolute rounded-full bg-blue-400 dark:bg-blue-300"
-            style={{
-              left: `${particle.x}%`,
-              top: `${particle.y}%`,
-              width: `${particle.size}px`,
-              height: `${particle.size}px`,
-              boxShadow: "0 0 12px rgba(96,165,250,0.8)",
-            }}
-            animate={{
-              x: [-15, 15, -15],
-              y: [-20, 20, -20],
-              opacity: [0.1, 0.8, 0.1],
-              scale: [0.7, 1.5, 0.7],
-            }}
+      {/* Background Glow */}
+      <div
+        className="
+          absolute
+          w-[500px] h-[300px]
+          rounded-full
+          bg-neutral-300/20
+          dark:bg-white/[0.025]
+          blur-[120px]
+          pointer-events-none
+        "
+      />
+
+      {/* Main Content */}
+      <div className="relative z-10 w-full px-5 flex flex-col items-center">
+
+        {/* Brand Label */}
+        <m.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.8,
+            delay: 0.2,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="
+            mb-9
+            flex items-center gap-3
+            text-[10px] md:text-xs
+            font-medium
+            tracking-[0.35em]
+            text-gray-500 dark:text-gray-500
+          "
+        >
+          <span className="w-6 h-px bg-gray-400 dark:bg-gray-600" />
+
+          INDEPENDENT DEVELOPER
+
+          <span className="w-6 h-px bg-gray-400 dark:bg-gray-600" />
+        </m.div>
+
+        {/* Name Reveal */}
+        <div className="flex items-center justify-center overflow-hidden px-2">
+
+          <div className="flex whitespace-nowrap">
+
+            {name.split("").map((letter, index) => (
+              <m.span
+                key={index}
+                className="
+                  inline-block
+                  text-[clamp(2rem,7vw,6.5rem)]
+                  font-semibold
+                  tracking-[0.08em]
+                  leading-none
+                  text-[#171717]
+                  dark:text-[#f5f5f5]
+                "
+                initial={{
+                  opacity: 0,
+                  y: 45,
+                  filter: "blur(12px)",
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  filter: "blur(0px)",
+                }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.55 + index * 0.055,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {letter === " " ? "\u00A0" : letter}
+              </m.span>
+            ))}
+
+          </div>
+        </div>
+
+        {/* Animated Signature Line */}
+        <div className="relative mt-8 w-[180px] md:w-[260px] h-px overflow-hidden">
+
+          <div className="absolute inset-0 bg-gray-200 dark:bg-white/10" />
+
+          <m.div
+            className="absolute inset-0 bg-[#171717] dark:bg-white"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
             transition={{
-              duration: particle.duration,
-              delay: particle.delay,
-              repeat: Infinity,
-              ease: "easeInOut",
+              duration: 1.1,
+              delay: 1.4,
+              ease: [0.76, 0, 0.24, 1],
             }}
+            style={{ transformOrigin: "left" }}
           />
-        ))}
+
+        </div>
+
+        {/* Tagline */}
+        {/* <m.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.8,
+            delay: 1.7,
+          }}
+          className="
+            mt-6
+            text-[9px] md:text-[11px]
+            font-medium
+            tracking-[0.25em]
+            text-gray-500 dark:text-gray-500
+            text-center
+          "
+        >
+          IDEAS INTO INTERFACES.
+        </m.p> */}
+
       </div>
 
-      {/* Glow behind name */}
-      <div className="absolute w-[500px] h-[300px] rounded-full bg-blue-500/10 dark:bg-purple-500/10 blur-[100px]" />
+      {/* Bottom Branding */}
+      <m.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{
+          duration: 0.8,
+          delay: 2,
+        }}
+        className="
+          absolute bottom-8
+          left-0 right-0
+          flex items-center justify-center
+        "
+      >
+        <span
+          className="
+            text-[9px]
+            tracking-[0.3em]
+            font-medium
+            text-gray-400 dark:text-gray-600
+          "
+        >
+          © RYFORM — EST. 2026
+        </span>
+      </m.div>
 
-      {/* NAME */}
-      <div className="relative z-10 flex justify-center overflow-hidden px-4">
-        {name.split("").map((letter, index) => (
-          <m.span
-            key={index}
-            className="
-                inline-block
-                font-['Great_Vibes']
-                =-0987c6 -7xl md:text-8xl lg:text-9xl
-               text-gray-900 dark:text-white
-            "
-            initial={{
-              opacity: 0,
-              y: index % 2 === 0 ? 120 : -120,
-              x: index % 3 === 0 ? -80 : index % 3 === 1 ? 80 : 0,
-              rotate: index % 2 === 0 ? -25 : 25,
-              scale: 1.8,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              x: 0,
-              rotate: 0,
-              scale: 1,
-            }}
-            transition={{
-              duration: 1,
-              delay: 0.2 + index * 0.09,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            {letter === " " ? "\u00A0" : letter}
-          </m.span>
-        ))}
-      </div>
     </m.div>
   );
 };
